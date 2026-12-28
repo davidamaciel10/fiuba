@@ -9,11 +9,11 @@ imp:{p:1,u:"u4",t:"Función implícita y derivada direccional",f:"11 de 14",rec:
 cad:{p:1,u:"u4",t:"Regla de la cadena con Taylor o aproximación lineal",f:"13 de 14",rec:r`<ol><li>Calculá a qué punto manda la función de adentro.</li><li>Del polinomio o la aproximación lineal leé el valor y el gradiente <b>en ese punto</b> (derivando el polinomio y evaluando).</li><li>Multiplicá: \(\nabla h=\nabla f\cdot D\varphi\).</li><li>Armá lo que piden: plano tangente, valor aproximado o versores.</li></ol>`},
 cur:{p:1,u:"u3",t:"Curvas y superficies: tangentes y normales",f:"13 de 14",rec:r`<ol><li>Superficie paramétrica: hallá primero los parámetros del punto; normal \(\Sigma_u\times\Sigma_v\).</li><li>Superficie implícita: normal \(\nabla F\).</li><li>Curva intersección: tangente \(\nabla F\times\nabla G\), o parametrizá y derivá.</li><li>Traducí la condición: recta paralela a plano \(\Rightarrow\) tangente \(\cdot\) normal \(=0\); recta ortogonal a superficie \(\Rightarrow\) dirección paralela a la normal.</li></ol>`},
 dif:{p:1,u:"u3",t:"Continuidad y diferenciabilidad por definición",f:"4 de 14",rec:r`<ol><li>Continuidad: acotá \(|f|\) por algo que tienda a 0, o mostrá dos caminos distintos.</li><li>Parciales en el punto: <b>siempre por definición</b>.</li><li>Si falta una parcial o no es continua, no es diferenciable y terminaste.</li><li>Si existen las parciales, planteá el límite de la definición.</li></ol>`},
-flu:{p:2,u:"u10",t:"Flujo (directo o con Gauss)",f:"10 de 10",rec:r`<ol><li>¿Superficie cerrada, o el campo tiene funciones desconocidas? Pensá en Gauss.</li><li>Si es abierta y usás Gauss, cerrala con tapas y restá su flujo.</li><li>Si vas directo: parametrizá, calculá la normal y fijate que apunte hacia donde piden.</li><li>Escribí las hipótesis y la orientación. Es parte del ejercicio.</li></ol>`},
-cir:{p:2,u:"u10",t:"Circulación (potencial, Green o Stokes)",f:"10 de 10",rec:r`<ol><li>¿Es de gradientes? Entonces \(\varphi(B)-\varphi(A)\).</li><li>Plana: Green. Si la curva es abierta, cerrala con un segmento y restalo.</li><li>En el espacio y cerrada: Stokes, con la superficie más simple que tenga ese borde.</li><li>Si el dominio tiene un agujero, aplicá Green en la región entre las dos curvas.</li></ol>`},
-edo:{p:2,u:"u6",t:"Ecuaciones diferenciales",f:"9 de 10",rec:r`<ol><li>Ortogonales: eliminá la constante, cambiá \(y'\) por \(-\frac1{y'}\) y resolvé.</li><li>Líneas de campo de \((P,Q)\): \(y'=\frac QP\).</li><li>«Hallar \(g\) tal que…»: Green o Gauss te dejan una ecuación lineal en \(g\).</li><li>Usá la condición inicial al final y verificá.</li></ol>`},
-vol:{p:2,u:"u8",t:"Volumen y masa",f:"7 de 10",rec:r`<ol><li>Igualá las superficies: eso te da la proyección.</li><li>Elegí coordenadas según lo que aparece: \(x^2+y^2\) cilíndricas, \(x^2+y^2+z^2\) esféricas.</li><li>Límites de adentro hacia afuera y <b>no te olvides del jacobiano</b>.</li><li>Masa: metés la densidad en el integrando. «Proporcional a» trae una constante \(k\).</li></ol>`},
-are:{p:2,u:"u9",t:"Área de superficie y longitud de curva",f:"3 de 10",rec:r`<ol><li>Parametrizá.</li><li>Curva: \(\int\|g'\|\,dt\). Superficie: \(\iint\|\Sigma_u\times\Sigma_v\|\,du\,dv\).</li><li>Trozo de plano: es el área de la proyección por un factor constante.</li></ol>`}
+flu:{p:2,u:"u10",t:"Flujo (directo o con Gauss)",f:"12 de 13",rec:r`<ol><li>¿Superficie cerrada, o el campo tiene funciones desconocidas? Pensá en Gauss.</li><li>Si es abierta y usás Gauss, cerrala con tapas y restá su flujo.</li><li>Si vas directo: parametrizá, calculá la normal y fijate que apunte hacia donde piden.</li><li>Escribí las hipótesis y la orientación. Es parte del ejercicio.</li></ol>`},
+cir:{p:2,u:"u10",t:"Circulación (potencial, Green o Stokes)",f:"13 de 13",rec:r`<ol><li>¿Es de gradientes? Entonces \(\varphi(B)-\varphi(A)\).</li><li>Plana: Green. Si la curva es abierta, cerrala con un segmento y restalo.</li><li>En el espacio y cerrada: Stokes, con la superficie más simple que tenga ese borde.</li><li>Si el dominio tiene un agujero, aplicá Green en la región entre las dos curvas.</li></ol>`},
+edo:{p:2,u:"u6",t:"Ecuaciones diferenciales",f:"12 de 13",rec:r`<ol><li>Ortogonales: eliminá la constante, cambiá \(y'\) por \(-\frac1{y'}\) y resolvé.</li><li>Líneas de campo de \((P,Q)\): \(y'=\frac QP\).</li><li>«Hallar \(g\) tal que…»: Green o Gauss te dejan una ecuación lineal en \(g\).</li><li>Usá la condición inicial al final y verificá.</li></ol>`},
+vol:{p:2,u:"u8",t:"Integrales triples: volumen y masa",f:"9 de 13",rec:r`<ol><li>Igualá las superficies: eso te da la proyección.</li><li>Elegí coordenadas según lo que aparece: \(x^2+y^2\) cilíndricas, \(x^2+y^2+z^2\) esféricas.</li><li>Límites de adentro hacia afuera y <b>no te olvides del jacobiano</b>.</li><li>Masa: metés la densidad en el integrando. «Proporcional a» trae una constante \(k\).</li></ol>`},
+are:{p:2,u:"u9",t:"Área de superficie y longitud de curva",f:"5 de 13",rec:r`<ol><li>Parametrizá.</li><li>Curva: \(\int\|g'\|\,dt\). Superficie: \(\iint\|\Sigma_u\times\Sigma_v\|\,du\,dv\).</li><li>Trozo de plano: es el área de la proyección por un factor constante.</li></ol>`}
 };
 
 /* ---------- ejercicios: id, tipo, origen, simulacro (o ""), enunciado, resolución, resultado ---------- */
@@ -133,7 +133,99 @@ r`<p><b>a)</b> En \((1,0)\): \(z-1+\ln z=0\). El lado izquierdo es creciente en 
 \[h_x=f_u\,y^2+f_v\,(-2x)=1+1=2,\qquad h_y=f_u\,2xy+f_v=2-\tfrac12=\tfrac32\]
 Los versores perpendiculares a \(\left(2,\frac32\right)\parallel(4,3)\) son \(\pm\frac{(3,-4)}5\).</p>`,
 r`\(z_0=1\); versores \(\left(\frac35,-\frac45\right)\) y \(\left(-\frac35,\frac45\right)\)`],
-/* Segundo parcial, simulacro 1 */
+/* Segundo parcial, simulacro 1: el segundo parcial real más reciente */
+["2d1","vol","Segundo parcial 6/12/2025, tema 1","2D",
+r`Calculá la masa del cuerpo \(x^2+y^2\le z^2\le8-x^2-y^2\), \(y\ge0\), \(z\ge0\), si la densidad es proporcional a la distancia al plano \(xy\).`,
+r`<p>\(\delta=k\,z\) (con \(z\ge0\)). El piso es el cono \(z=r\) y el techo la esfera \(z=\sqrt{8-r^2}\). Se cortan en \(r^2=8-r^2\), o sea \(r=2\). Como \(y\ge0\), \(0\le\theta\le\pi\).
+\[M=\int_0^\pi\!\int_0^2\!\int_r^{\sqrt{8-r^2}}kz\;r\,dz\,dr\,d\theta=\frac{k\pi}2\int_0^2(8-2r^2)\,r\,dr=\frac{k\pi}2\,(16-8)\]</p>`,
+r`\(4\pi k\)`],
+["2d2","cir","Segundo parcial 6/12/2025, tema 1","2D",
+r`Sea \(C\) la curva \(x^2+8y^2+z=8\), \(x^2-z=0\), con \(x\ge0\), \(y\ge0\). Calculá la circulación de \(f(x,y,z)=(y-2e^{2x-z},\ x,\ e^{2x-z}+z)\) a lo largo de \(C\). Indicá la orientación elegida.`,
+r`<p>\(f\) es \(C^1\) en \(\mathbb R^3\) y tiene potencial: \(\varphi=xy-e^{2x-z}+\frac{z^2}2\) (derivá y comprobá las tres componentes). Sólo hacen falta los extremos.</p>
+<p>Reemplazando \(z=x^2\): \(2x^2+8y^2=8\), o sea \(\frac{x^2}4+y^2=1\) en el primer cuadrante. Extremos: \((2,0,4)\) y \((0,1,0)\).
+\[\varphi(0,1,0)-\varphi(2,0,4)=-1-(-1+8)=-8\]</p>`,
+r`\(-8\) desde \((2,0,4)\) hasta \((0,1,0)\); \(8\) en sentido contrario.`],
+["2d3","cir","Segundo parcial 6/12/2025, tema 1","2D",
+r`Calculá la circulación de \(f(x,y)=(x^2-y^2,\ xy+e^{\cos y})\) a lo largo de \(x^2+4x+y^2=0\), \(y\ge0\), recorrida de \((-4,0)\) a \((0,0)\).`,
+r`<p>Es la semicircunferencia superior de \((x+2)^2+y^2=4\). \(e^{\cos y}\) no se puede integrar a mano: cierro con el segmento de \((0,0)\) a \((-4,0)\) y uso Green. \(Q_x-P_y=y+2y=3y\).</p>
+<p>El recorrido cerrado es <b>horario</b>:
+\[-\iint_D3y\,dA=-3\int_0^\pi\!\int_0^2r\operatorname{sen}\theta\;r\,dr\,d\theta=-3\cdot\frac83\cdot2=-16\]
+Segmento (\(y=0\), \(dy=0\)): \(\int_0^{-4}x^2\,dx=-\frac{64}3\).
+\[\int_C f\cdot ds=-16+\frac{64}3\]</p>`,
+r`\(\dfrac{16}3\)`],
+["2d4","flu","Segundo parcial 6/12/2025, tema 1","2D",
+r`Sea \(\Sigma\) la superficie \(x^2+y^2+z=4\), \(z\ge0\), \(0\le y\le x\), orientada con la primera componente de la normal no negativa. Calculá el flujo de \(f(x,y,z)=(x,\ y,\ 2z)\) a través de \(\Sigma\).`,
+r`<p>Gráfico \(z=4-x^2-y^2\): \(N=(2x,2y,1)\). Como \(x\ge0\) en \(\Sigma\), es la orientación pedida.
+\[f\cdot N=2x^2+2y^2+2(4-x^2-y^2)=8\]
+La proyección es el sector \(0\le r\le2\), \(0\le\theta\le\frac\pi4\), de área \(\frac12\cdot4\cdot\frac\pi4=\frac\pi2\). El flujo es \(8\cdot\frac\pi2\).</p>`,
+r`\(4\pi\)`],
+["2d5","edo","Segundo parcial 6/12/2025, tema 1","2D",
+r`Hallá \(\varphi\in C^1(\mathbb R)\) para que \(f(x,y,z)=(z+\varphi(x)+x,\ y\,\varphi(x),\ 2z)\) cumpla a la vez: a) su flujo a través de la frontera de cualquier cubo es nulo; b) \(f(0,0,0)=(2,0,0)\).`,
+r`<p>Por Gauss, el flujo por la frontera de <b>cualquier</b> cubo es 0 si y sólo si \(\operatorname{div}f=0\) en todo punto (la divergencia es continua).
+\[\operatorname{div}f=\varphi'+1+\varphi+2=0\;\Rightarrow\;\varphi'+\varphi=-3\]
+Lineal de primer orden: \(\varphi=-3+Ce^{-x}\). De b), \(\varphi(0)=2\), así que \(C=5\).</p>`,
+r`\(\varphi(x)=5e^{-x}-3\)`],
+/* Segundo parcial, simulacro 2 */
+["2e1","flu","Integrador 8/7/2025, tema 1","2E",
+r`Calculá el flujo de \(f(x,y,z)=(yz,\ y^2+x,\ e^xy)\) a través de la frontera del cuerpo \(1\le x^2+y^2\le4\), \(y\ge0\), \(0\le z\le5-x^2-y^2\). Indicá la orientación elegida.`,
+r`<p>Superficie cerrada y campo \(C^1\): Gauss, con normal exterior. \(\operatorname{div}f=2y\).
+\[\int_0^\pi\!\int_1^2\!\int_0^{5-r^2}2r\operatorname{sen}\theta\;r\,dz\,dr\,d\theta=2\cdot2\int_1^2(5r^2-r^4)\,dr=4\left(\frac{35}3-\frac{31}5\right)\]</p>`,
+r`\(\dfrac{328}{15}\) con normal exterior.`],
+["2e2","are","Integrador 8/7/2025, tema 1","2E",
+r`Calculá el área de la porción de superficie \(x^2+y^2=1\), \(0\le z\le x\), \(y\ge0\).`,
+r`<p>\(\Sigma(\theta,z)=(\cos\theta,\operatorname{sen}\theta,z)\), con \(\|\Sigma_\theta\times\Sigma_z\|=1\). Para que exista \(z\) hace falta \(x\ge0\), y con \(y\ge0\) queda \(0\le\theta\le\frac\pi2\).
+\[\int_0^{\pi/2}\!\int_0^{\cos\theta}dz\,d\theta=\int_0^{\pi/2}\cos\theta\,d\theta\]</p>`,
+r`\(1\)`],
+["2e3","cir","Integrador 8/7/2025, tema 1","2E",
+r`Calculá la circulación de \(f(x,y)=(ye^{xy}-xy+e^x,\ xe^{xy}+x^2)\) a lo largo de \(x^2-4x+y^2=0\), \(y\ge0\), recorrida de \((0,0)\) a \((4,0)\).`,
+r`<p>Las derivadas cruzadas de \(e^{xy}\) se cancelan: \(Q_x-P_y=2x-(-x)=3x\). Cierro con el segmento de \((4,0)\) a \((0,0)\); el recorrido queda <b>horario</b>.</p>
+<p>\(D\) es el semidisco de centro \((2,0)\) y radio 2: área \(2\pi\) y, por simetría, \(\bar x=2\). Entonces \(\iint_D3x\,dA=3\cdot2\cdot2\pi=12\pi\).</p>
+<p>Segmento (\(y=0\)): \(\int_4^0e^x\,dx=1-e^4\).
+\[\int_\Gamma f\cdot ds=-12\pi-(1-e^4)\]</p>`,
+r`\(e^4-1-12\pi\)`],
+["2e4","cir","Integrador 8/7/2025, tema 1","2E",
+r`Calculá la circulación de \(f(x,y,z)=(\varphi(x),\ x+z,\ e^{z^2})\), con \(\varphi\in C^1(\mathbb R)\), a lo largo del borde del triángulo de vértices \((2,0,2)\), \((0,2,0)\), \((-2,0,2)\). Indicá el sentido de recorrido.`,
+r`<p>Stokes sobre el triángulo, que está en el plano \(y+z=2\).
+\[\operatorname{rot}f=(0-1,\ 0-0,\ 1-0)=(-1,0,1)\]
+Con \(N=(0,1,1)\): \(\operatorname{rot}f\cdot N=1\). La proyección sobre \(xy\) es el triángulo \((2,0)\), \((0,2)\), \((-2,0)\), de área 4.</p>
+<p>Sentido coherente: \((2,0,2)\to(0,2,0)\to(-2,0,2)\to(2,0,2)\), antihorario visto desde arriba.</p>`,
+r`\(4\) con ese sentido; \(-4\) con el contrario.`],
+["2e5","edo","Integrador 8/7/2025, tema 1","2E",
+r`Sea \(g(x,y)=\mu(x)\,(xe^x,\ e^{2x+y})\) con \(\mu\in C^1(\mathbb R)\).<br>a) Hallá \(\mu\) para que \(g\) sea campo de gradientes y \(g(0,0)=(0,2)\).<br>b) Hallá todas las funciones potenciales de \(g\).`,
+r`<p><b>a)</b> \(\mathbb R^2\) es simplemente conexo, así que alcanza con \(Q_x=P_y\):
+\[(\mu'+2\mu)\,e^{2x+y}=0\;\Rightarrow\;\mu=Ce^{-2x}\]
+\(g(0,0)=(0,\mu(0))=(0,2)\) da \(C=2\).</p>
+<p><b>b)</b> \(g=(2xe^{-x},\ 2e^y)\). Integro cada componente (la primera por partes): \(\int2xe^{-x}dx=-2(x+1)e^{-x}\).</p>`,
+r`a) \(\mu(x)=2e^{-2x}\). b) \(-2(x+1)e^{-x}+2e^y+K\), con \(K\in\mathbb R\)`],
+/* Segundo parcial, simulacro 3 */
+["2f1","vol","Integrador 10/12/2024, tema 1","2F",
+r`Calculá \(\iiint_H xz\,dx\,dy\,dz\) con \(H=\{x^2+y^2+4z^2\le8,\ y\ge0,\ z\ge1\}\).`,
+r`<p>\(H\) es simétrico respecto del plano \(x=0\) (si está \((x,y,z)\), está \((-x,y,z)\)) y \(xz\) es impar en \(x\): la integral da 0.</p>
+<p>Haciendo la cuenta en cilíndricas, con \(1\le z\le\sqrt2\), \(0\le r\le\sqrt{8-4z^2}\) y \(0\le\theta\le\pi\), aparece el factor \(\int_0^\pi\cos\theta\,d\theta=0\).</p>`,
+r`\(0\)`],
+["2f2","cir","Integrador 10/12/2024, tema 1","2F",
+r`Calculá la circulación de \(f(x,y,z)=(2xy^3z^2-y,\ 3x^2y^2z^2+\varphi(y),\ 2x^2y^3z)\), con \(\varphi\in C^1(\mathbb R)\), por el borde de la superficie \(x+y+z=2\), \(x,y,z\ge0\). Indicá el sentido de recorrido.`,
+r`<p>Casi todo el campo es el gradiente de \(x^2y^3z^2\), que no aporta al rotor; \(\varphi(y)\) tampoco. Queda \((-y,0,0)\):
+\[\operatorname{rot}f=(0,0,1)\]
+Stokes con \(N=(1,1,1)\): \(\operatorname{rot}f\cdot N=1\), y la proyección es el triángulo \(x+y\le2\), \(x,y\ge0\), de área 2. Sentido: \((2,0,0)\to(0,2,0)\to(0,0,2)\).</p>`,
+r`\(2\) con ese sentido; \(-2\) con el contrario.`],
+["2f3","are","Integrador 10/12/2024, tema 1","2F",
+r`Calculá la longitud del arco de \(X=(\cos\pi t,\ \operatorname{sen}\pi t,\ t)\) contenido en \(x^2+y^2+2z^2\le3\).`,
+r`<p>En la curva \(x^2+y^2=1\): \(1+2t^2\le3\), o sea \(-1\le t\le1\). \(X'=(-\pi\operatorname{sen}\pi t,\ \pi\cos\pi t,\ 1)\) y \(\|X'\|=\sqrt{\pi^2+1}\), constante.</p>`,
+r`\(2\sqrt{\pi^2+1}\)`],
+["2f4","cir","Integrador 10/12/2024, tema 1","2F",
+r`Calculá la circulación de \(f(x,y)=(y^2+h(y),\ x\,h'(y)+\cos y)\), con \(h\in C^2(\mathbb R)\), por el borde de \(D=\{x^2\le y\le2-x^2\}\) recorrido en sentido <b>horario</b>.`,
+r`<p>\(Q_x-P_y=h'(y)-2y-h'(y)=-2y\). Las parábolas se cortan en \(x=\pm1\).
+\[\iint_D-2y\,dA=-\int_{-1}^1\big[(2-x^2)^2-x^4\big]dx=-\int_{-1}^1(4-4x^2)\,dx=-\frac{16}3\]
+Green da el sentido antihorario; en el horario cambia el signo.</p>`,
+r`\(\dfrac{16}3\)`],
+["2f5","edo","Integrador 10/12/2024, tema 1","2F",
+r`Sea \(\Gamma\) la porción de la línea de campo de \(g(x,y)=(9y,-x)\) que pasa por \((0,1)\) y está en el semiplano \(x-3y\le0\). Calculá la circulación de \(f(x,y)=(x+xy^2,\ 2+x^2y)\) a lo largo de \(\Gamma\). Indicá el sentido.`,
+r`<p><b>Línea de campo:</b> \(y'=\frac{-x}{9y}\), o sea \(9y\,dy=-x\,dx\), que da \(x^2+9y^2=K\). Por \((0,1)\): \(x^2+9y^2=9\).</p>
+<p><b>Extremos:</b> con \(x=3y\), \(18y^2=9\): \(\pm\left(\frac3{\sqrt2},\frac1{\sqrt2}\right)\).</p>
+<p><b>Circulación:</b> \(f=\nabla\varphi\) con \(\varphi=\frac{x^2}2+\frac{x^2y^2}2+2y\). En \((0,1)\) el campo \(g\) vale \((9,0)\): recorro hacia la derecha, de \(\left(-\frac3{\sqrt2},-\frac1{\sqrt2}\right)\) a \(\left(\frac3{\sqrt2},\frac1{\sqrt2}\right)\). Los términos pares se cancelan y queda \(2\cdot\frac2{\sqrt2}\).</p>`,
+r`\(2\sqrt2\) en el sentido de \(g\); \(-2\sqrt2\) en el contrario.`],
+/* Segundo parcial, simulacro 4 */
 ["2a1","cir","Integradora 3/7/2018, tema 1","2A",
 r`Sea \(f(x,y,z)=(yz,\ xz,\ \varphi(y,z))\in C^1(\mathbb R^3)\). Calculá la circulación de \(f\) por el borde de la superficie \(y=4\), \(x+z\le2\), \(x\ge0\), \(z\ge0\). Indicá la orientación elegida.`,
 r`<p>Hay una función desconocida \(\varphi\): conviene Stokes.
@@ -165,7 +257,7 @@ r`Dada la familia \(x^2+C\,y=0\), hallá la curva de la familia ortogonal que pa
 r`<p>Derivo: \(2x+C\,y'=0\). Elimino la constante con \(C=-\frac{x^2}y\): \(y'=\frac{2y}x\).</p>
 <p>Ortogonales: \(y'=-\frac x{2y}\), o sea \(2y\,dy=-x\,dx\). Integro: \(y^2+\frac{x^2}2=K\). En \((2,2)\): \(K=4+2=6\).</p>`,
 r`\(x^2+2y^2=12\) (una elipse)`],
-/* Segundo parcial, simulacro 2 */
+/* Segundo parcial, simulacro 5 */
 ["2b1","cir","Integradora 24/7/2018, tema 1","2B",
 r`\(f=(P,Q)\in C^1(\mathbb R^2-\{(0,0)\})\) tiene matriz jacobiana \(\begin{pmatrix}P_x&2+\phi\\4+\phi&Q_y\end{pmatrix}\), con \(\phi=\phi(x,y)\). Su circulación por \(x^2+y^2=1\) en sentido positivo es 3. Hallá la circulación por el borde del rectángulo \([-2,2]\times[-3,3]\), también en sentido positivo.`,
 r`<p>\(f\) no está definido en el origen: Green <b>no</b> se puede aplicar en todo el rectángulo. Lo aplico en la región \(R\) entre el rectángulo y la circunferencia, donde \(f\) es \(C^1\).</p>
@@ -197,7 +289,7 @@ r`<p>\(\frac{x^2}8+\frac{y^2}4=1\): \(g(t)=(2\sqrt2\cos t,\ 2\operatorname{sen}t
 \[\|g'\|^2=8\operatorname{sen}^2t+4\cos^2t+4\cos^2t=8\]
 \[L=\int_{-\pi/2}^{\pi/2}2\sqrt2\,dt\]</p>`,
 r`\(2\sqrt2\,\pi\)`],
-/* Segundo parcial, simulacro 3 */
+/* Segundo parcial, simulacro 6 */
 ["2c1","cir","Integradora 15/8/2023, tema 1","2C",
 r`Sea \(f(x,y)=\big(x-y\,h(3xy),\ x^2-x\,h(3xy)+y\big)\) con \(h\in C^1(\mathbb R)\). Calculá la circulación de \(f\) sobre el arco de \(4y^2+8y+x^2=0\) con \(x\ge0\), desde \((0,0)\) hasta \((0,-2)\).`,
 r`<p>\(P_y=-h-3xy\,h'\) y \(Q_x=2x-h-3xy\,h'\), así que \(Q_x-P_y=2x\): \(h\) se cancela y conviene Green. La curva es \(\frac{x^2}4+(y+1)^2=1\), y la cierro con el segmento \(x=0\) desde \((0,-2)\) hasta \((0,0)\).</p>
@@ -255,7 +347,7 @@ r`\(2\sqrt2\)`]
 /* ---------- interfaz ---------- */
 (function(){
 const box=$("#v-parciales");
-let par=store.get("par",1), sub=store.get("parsub","toman"), sim=store.get("parsim",{1:"1A",2:"2A"}), tipo="", marks=store.get("parmarks",{});
+let par=store.get("par",1), sub=store.get("parsub","toman"), sim=store.get("parsim",{1:"1A",2:"2D"}), tipo="", marks=store.get("parmarks",{});
 let t0=null, tick=null;
 const NOM={1:"Primer parcial",2:"Segundo parcial"};
 const tipos=()=>Object.entries(PT).filter(([,x])=>x.p===par);
@@ -272,14 +364,14 @@ function ejercicio(e,n){
 function toman(){
   const base=par===1
     ?`Conteo sobre 14 temas de primer parcial y recuperatorio tomados entre mayo de 2025 y julio de 2026. En uno (10/5/2025, tema 2) sólo pudimos ver tres de los cinco ejercicios.`
-    :`Conteo sobre 10 fechas de exámenes integradores (2011, 2018, 2019 y 2023), mirando el tema 1 o el que está publicado. <b>Todavía no son segundos parciales</b>: los de 2024 y 2025 están en el campus y no los pudimos leer. Tomalo como orientación.`;
+    :`Conteo sobre 13 fechas, mirando el tema 1 o el que está publicado: el segundo parcial del 6/12/2025 y 12 exámenes integradores (2011, 2018, 2019, 2023, 2024 y 2025), que toman lo mismo pero a veces suman algo de la primera parte. El simulacro 1 es el segundo parcial real.`;
   const filas=tipos().sort((a,b)=>parseInt(b[1].f)-parseInt(a[1].f)).map(([k,x])=>`<tr><td><b>${x.t}</b></td><td class="n">${x.f}</td><td><button class="btn" data-t="${k}">Practicar</button></td></tr>`).join("");
   return `<div class="sec"><h2>Cómo se aprueba</h2><p>Cada parcial trae <b>5 problemas y se aprueba con 3 bien resueltos</b>. ${par===1?"El primero entra hasta extremos libres y condicionados (guías I a V, unidades 1 a 5 de este sitio).":"El segundo va desde ecuaciones diferenciales hasta los teoremas integrales (guías VI a X, unidades 6 a 11 de este sitio)."}</p>
   <p>Según el cronograma de la cátedra del primer cuatrimestre de 2026, hay tres fechas de recuperatorio y un mismo parcial se puede rendir hasta tres veces. Confirmá que valga para tu cursada en la <a href="https://campusgrado.fi.uba.ar/course/view.php?id=37" target="_blank" rel="noopener">página de la cátedra</a>.</p></div>
   <div class="sec"><h2>Qué toman</h2><div class="tw"><table><tr><th>Tipo de ejercicio</th><th>Aparece en</th><th></th></tr>${filas}</table></div><p class="counter">${base}</p>
-  <div class="key">${par===1?"<b>Por dónde empezar:</b> extremos, regla de la cadena, y curvas y superficies. Con esos tres tipos firmes ya llegás a los 3 problemas; dominio e implícita son tu margen.":"<b>Por dónde empezar:</b> flujo, circulación y ecuaciones diferenciales. Volumen y masa son tu margen, y además los necesitás para usar Gauss."}</div></div>
+  <div class="key">${par===1?"<b>Por dónde empezar:</b> extremos, regla de la cadena, y curvas y superficies. Con esos tres tipos firmes ya llegás a los 3 problemas; dominio e implícita son tu margen.":"<b>Por dónde empezar:</b> circulación, flujo y ecuaciones diferenciales. Volumen y masa son tu margen, y además los necesitás para usar Gauss."}</div></div>
   <div class="sec"><h2>De dónde salen los ejercicios</h2><p>Los datos son de exámenes reales de FIUBA, reescritos con otras palabras. Las resoluciones son propias, <b>no son oficiales de la cátedra</b>.</p>
-  <ul>${par===1?`<li><a href="https://guiasdeingenieria.com.ar/materias/fiuba-analisis-matematico-2-parcial/tablas/analisis-2-primer-parcial-resueltos.pdf" target="_blank" rel="noopener">Primeros parciales 2025 y 2026 (PDF, sitio de terceros)</a></li>`:`<li><a href="https://campusgrado.fi.uba.ar/pluginfile.php/2217/mod_page/content/34/Evaluaciones_integradoras-julio-2018.pdf" target="_blank" rel="noopener">Integradoras de julio de 2018 (PDF, cátedra)</a></li><li><a href="https://campusgrado.fi.uba.ar/mod/forum/discuss.php?d=50102" target="_blank" rel="noopener">Integradoras de 2019 resueltas (campus, curso 4)</a></li><li><a href="https://campusgrado.fi.uba.ar/course/view.php?id=45&section=30" target="_blank" rel="noopener">Segundos parciales para practicar (campus, curso 4)</a></li>`}</ul></div>`;
+  <ul>${par===1?`<li><a href="https://guiasdeingenieria.com.ar/materias/fiuba-analisis-matematico-2-parcial/tablas/analisis-2-primer-parcial-resueltos.pdf" target="_blank" rel="noopener">Primeros parciales 2025 y 2026 (PDF, sitio de terceros)</a></li>`:`<li><a href="https://campusgrado.fi.uba.ar/pluginfile.php/2217/mod_page/content/34/Evaluaciones_integradoras-julio-2018.pdf" target="_blank" rel="noopener">Integradoras de julio de 2018 (PDF, cátedra)</a></li><li><a href="https://campusgrado.fi.uba.ar/mod/forum/discuss.php?d=50102" target="_blank" rel="noopener">Integradoras de 2019 resueltas (campus, curso 4)</a></li><li><a href="https://campusgrado.fi.uba.ar/course/view.php?id=45&section=30" target="_blank" rel="noopener">Segundos parciales para practicar (campus, curso 4): de ahí salen los simulacros 1 a 3</a></li>`}</ul></div>`;
 }
 function puntaje(){
   const ids=PE.filter(e=>e[3]===sim[par]).map(e=>e[0]), ok=ids.filter(i=>marks[i]===1).length, hechos=ids.filter(i=>i in marks).length;
