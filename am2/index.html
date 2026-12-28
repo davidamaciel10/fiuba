@@ -153,6 +153,12 @@ body.locked header.top, body.locked main{display:none}
 .route .sep{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 0 2px 38px}
 @media (max-width:820px){.route .sep{display:none}}
 main a{color:var(--accent)}
+/* Parciales */
+th .katex{text-transform:none}
+#v-parciales{max-width:860px;margin:0 auto}
+.peq{margin:8px 0 12px;max-width:72ch}
+.pe summary{cursor:pointer;font-weight:600;color:var(--accent);padding:6px 0}
+.pem{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -182,6 +188,7 @@ main a{color:var(--accent)}
   <div class="brand"><span class="dot"></span>Repaso AM II <small>Análisis Matemático II · FIUBA</small></div>
   <nav class="tabs" role="tablist">
     <button role="tab" data-v="estudiar" aria-selected="true">Estudiar</button>
+    <button role="tab" data-v="parciales" aria-selected="false">Parciales</button>
     <button role="tab" data-v="formulario" aria-selected="false">Formulario</button>
     <button role="tab" data-v="tarjetas" aria-selected="false">Tarjetas</button>
     <button role="tab" data-v="quiz" aria-selected="false">Autoevaluación</button>
@@ -198,6 +205,8 @@ main a{color:var(--accent)}
       <article class="module" id="module"></article>
     </div>
   </section>
+
+  <section class="view" id="v-parciales" hidden></section>
 
   <section class="view" id="v-formulario" hidden></section>
 
@@ -801,6 +810,7 @@ modOptions($("#fc-mod"),"Todas las unidades");modOptions($("#qz-mod"),"Todas las
 if(!modById(cur))cur="mapa";
 renderModule();renderFormulario();buildFc();buildQz();show(store.get("view","estudiar"));
 </script>
+<script src="parciales.js"></script>
 
 </body>
 </html>
