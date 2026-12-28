@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repaso Álgebra Lineal</title>
+<meta name="claude:search" content="Sitio de estudio de Álgebra Lineal con resúmenes de 11 unidades divididas en dos parciales, ejercicios al azar con corrección automática, simulacros de parcial resueltos paso a paso con reloj, formulario, tarjetas de memoria y autoevaluación. Cubre espacios vectoriales, transformaciones lineales, proyecciones y simetrías, producto interno, cuadrados mínimos, diagonalización, formas cuadráticas y valores singulares. Diseño con una línea de recorrido por unidades a la izquierda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: mapa de red tipo subte a la izquierda (módulos = estaciones), contenido a la derecha; en celular la línea pasa arriba como chips horizontales */
+:root{
+  --bg:#f5f7f8; --panel:#ffffff; --fg:#14212b; --muted:#5a6b78; --line:#d8e0e5;
+  --accent:#0b6e8a; --accent-soft:#dff0f5; --ok:#1f8a4c; --ok-soft:#e1f4e8; --bad:#b4372f; --bad-soft:#fbe6e4; --warn:#a96a00; --warn-soft:#fdf1d9;
+  --f-display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f171d; --panel:#16222a; --fg:#e4edf2; --muted:#93a6b3; --line:#29383f;
+  --accent:#4fb8d6; --accent-soft:#163541; --ok:#5fcf8c; --ok-soft:#173326; --bad:#ef8278; --bad-soft:#3a1e1c; --warn:#e9b04d; --warn-soft:#3a2c12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171d; --panel:#16222a; --fg:#e4edf2; --muted:#93a6b3; --line:#29383f;
+  --accent:#4fb8d6; --accent-soft:#163541; --ok:#5fcf8c; --ok-soft:#173326; --bad:#ef8278; --bad-soft:#3a1e1c; --warn:#e9b04d; --warn-soft:#3a2c12; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15.5px;line-height:1.6}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border-bottom:1px solid var(--line);
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.topin{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{font-family:var(--f-display);font-weight:800;font-size:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.brand .dot{width:14px;height:14px;border-radius:50%;border:3px solid var(--accent);background:var(--panel)}
+.brand small{font-family:var(--f-mono);font-weight:400;font-size:12px;color:var(--muted)}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+nav.tabs button{font:600 14px var(--f-body);border:1px solid var(--line);background:transparent;color:var(--fg);padding:6px 12px;border-radius:999px;cursor:pointer}
+nav.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.search{flex:1 1 200px;min-width:0;max-width:340px;margin-left:auto}
+.search input{width:100%;font:14px var(--f-body);padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding-block:22px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view[hidden]{display:none}
+/* Estudiar */
+.study{display:grid;grid-template-columns:270px 1fr;gap:28px;align-items:start}
+.route{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px);max-height:calc(100vh - 90px);overflow:auto;padding:4px 0}
+.route ol{list-style:none;margin:0;padding:0;position:relative}
+.route ol::before{content:"";position:absolute;left:11px;top:14px;bottom:14px;width:4px;border-radius:2px;background:var(--line)}
+.route li button{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;color:var(--fg);padding:7px 6px 7px 0;cursor:pointer;font:500 14px/1.35 var(--f-body);border-radius:6px}
+.route li button:hover .st-name{color:var(--accent)}
+.stop{flex:0 0 26px;height:26px;border-radius:50%;border:4px solid var(--c);background:var(--panel);position:relative;z-index:1;display:grid;place-items:center;font:500 10px var(--f-mono);color:var(--fg)}
+.route li.done .stop{background:var(--c)}
+.route li.cur .st-name{font-weight:600;color:var(--accent)}
+.st-src{display:block;font:400 11.5px var(--f-mono);color:var(--muted)}
+.module{min-width:0}
+.mhead{border-left:6px solid var(--c);padding-left:16px;margin-bottom:18px}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;letter-spacing:-.01em}
+.mhead h1{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:4px 0 4px}
+.mhead p{margin:0;color:var(--muted);max-width:68ch}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:14px}
+.sec h2{font-size:18px;margin:0 0 8px}
+.sec p,.sec li{max-width:72ch}
+.sec ul,.sec ol{padding-left:20px;margin:6px 0}
+.sec li{margin:3px 0}
+.sec b{font-weight:600}
+.key{background:var(--accent-soft);border-radius:6px;padding:10px 14px;margin:10px 0}
+.tip{background:var(--warn-soft);border-radius:6px;padding:10px 14px;margin:10px 0;font-size:14.5px}
+.tip::before{content:"Ojo en el examen · ";font-weight:600;color:var(--warn)}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-size:14px;min-width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{font-family:var(--f-display);font-weight:700;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.formula{font-family:var(--f-mono);font-size:16px;background:var(--bg);border:1px solid var(--line);padding:8px 12px;border-radius:6px;display:inline-block}
+.mfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:18px}
+.btn{font:600 14px var(--f-body);padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:var(--panel)}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:var(--panel)}
+mark{background:var(--warn-soft);color:var(--fg);padding:0 2px;border-radius:2px}
+/* Tarjetas */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:16px}
+.toolbar select{font:14px var(--f-body);padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);max-width:100%}
+.counter{font:500 13px var(--f-mono);color:var(--muted)}
+.flash{max-width:720px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c,var(--accent));border-radius:12px;min-height:260px;padding:26px 28px;cursor:pointer;display:flex;flex-direction:column;gap:12px}
+.card .q{font-family:var(--f-display);font-weight:700;font-size:clamp(19px,2.6vw,24px);line-height:1.25;text-wrap:balance}
+.card .a{font-size:16px;border-top:1px dashed var(--line);padding-top:12px}
+.card .hint{margin-top:auto;font:12px var(--f-mono);color:var(--muted)}
+.flashbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:10px 0 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+/* Quiz */
+.quiz{max-width:760px;margin:0 auto}
+.qbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.qbox h3{font-size:20px;margin:6px 0 14px;line-height:1.3}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font:15px/1.4 var(--f-body);padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.exp{margin-top:12px;padding:10px 14px;border-radius:6px;background:var(--accent-soft);font-size:14.5px}
+.score{font-family:var(--f-display);font-size:40px;font-weight:800}
+/* TP4 */
+.tp .sec h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tag{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.tag.w{background:var(--warn-soft);color:var(--warn)}
+.distbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0}
+.distbar div{padding:8px 6px;border-radius:6px;text-align:center;font-size:12.5px;line-height:1.3}
+.distbar b{display:block;font:500 18px var(--f-mono)}
+.d-act{background:var(--ok-soft)} .d-tp{background:var(--accent-soft)} .d-eq{background:var(--bg);border:1px solid var(--line)} .d-auto{background:var(--bad-soft)}
+.empty{color:var(--muted);padding:30px;text-align:center}
+.results .hit{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:8px;cursor:pointer}
+.results .hit small{font-family:var(--f-mono);color:var(--muted)}
+@media (max-width:820px){
+  .study{grid-template-columns:1fr}
+  .route{position:static;max-height:none;overflow-x:auto}
+  .route ol{display:flex;gap:6px;padding-bottom:6px}
+  .route ol::before{display:none}
+  .route li button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 4px;align-items:center}
+  .route .st-src{display:none}
+  .stop{flex-basis:20px;height:20px;border-width:3px}
+  .card{padding:20px}
+}
+@media (prefers-reduced-motion:no-preference){.card,.opt,.btn{transition:background .15s,border-color .15s}}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>
+body.locked header.top, body.locked main{display:none}
+#gate{min-height:100vh;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+#gate[hidden]{display:none}
+#gate form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px;width:100%;max-width:340px;display:grid;gap:12px}
+#gate h1{margin:0;font-size:22px}
+#gate input{font:16px var(--f-body);padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+#gate .err{color:var(--bad);font-size:14px;min-height:1.2em;margin:0}
+/* fórmulas y KaTeX */
+.ex{border-left:3px solid var(--c,var(--accent));padding:6px 14px;margin:10px 0;background:var(--bg);border-radius:0 6px 6px 0}
+.ex::before{content:"Ejemplo";display:block;font:600 12px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.fgrid .sec{margin:0}
+.fgrid h2{display:flex;gap:8px;align-items:center}
+.fgrid h2 i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:0 0 12px}
+.part{font:600 13px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 10px}
+.route .sep{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 0 2px 38px}
+@media (max-width:820px){.route .sep{display:none}}
+main a{color:var(--accent)}
+/* práctica, simulacros y figuras */
+.btn.sm{padding:9px 13px;font-size:13.5px}
+.btn.warn{background:var(--warn);border-color:var(--warn);color:var(--panel)}
+.qh{font-size:20px;margin:4px 0 8px}
+.campos{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.campos label,.labm label{display:grid;gap:4px;font:500 13px var(--f-body);color:var(--muted)}
+.campos label{flex:1 1 120px;max-width:200px}
+.campos input,.labm input{font:16px var(--f-mono);width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.campos input.right{border-color:var(--ok);background:var(--ok-soft)}
+.campos input.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.sim{border-left:4px solid var(--c)}
+.sim .enun{font-size:16px}
+.simb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pasos li{margin:8px 0}
+th .katex{text-transform:none}
+.clock{font:500 20px var(--f-mono);font-variant-numeric:tabular-nums}
+.labgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:20px;align-items:center}
+.labm{display:grid;grid-template-columns:repeat(2,minmax(0,100px));gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#labfig svg,#fig-sim svg{width:100%;max-width:400px;height:auto;display:block}
+#labfig :is(line,path),#fig-sim :is(line,path){fill:none;stroke-width:2}
+#fig-sim text{font:600 14px var(--f-body);fill:var(--fg)} #fig-sim text.mut{fill:var(--muted)}
+.axis{stroke:var(--line)} .ax1,.ax2{stroke:var(--muted)} .dash,.unit{stroke:var(--muted);stroke-dasharray:4 4}
+.ell{stroke:var(--accent)} .eig{stroke:var(--warn);stroke-dasharray:8 4}
+.vA{stroke:var(--accent)} .vB{stroke:var(--ok)} .vC{stroke:var(--bad)}
+.head.vA{fill:var(--accent)} .head.vB{fill:var(--ok)} .head.vC{fill:var(--bad)}
+.sw{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.sA{background:var(--accent)} .sC{background:var(--bad)} .sE{background:var(--warn)}
+@media (max-width:620px){.labgrid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body class="locked">
+<div id="gate"><form id="gate-f">
+  <div class="brand"><span class="dot"></span>Repaso Álgebra</div>
+  <h1>Ingresá la clave</h1>
+  <input id="gate-pw" type="password" inputmode="numeric" autocomplete="off" aria-label="Clave" autofocus>
+  <button class="btn pri" type="submit">Entrar</button>
+  <p class="err" id="gate-err"></p>
+</form></div>
+<script>
+(function(){
+  function open(){document.body.classList.remove("locked");document.getElementById("gate").hidden=true}
+  try{if(sessionStorage.getItem("alg.ok")==="1")open()}catch(e){}
+  document.getElementById("gate-f").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(document.getElementById("gate-pw").value==="1234"){try{sessionStorage.setItem("alg.ok","1")}catch(e){}open()}
+    else document.getElementById("gate-err").textContent="Clave incorrecta.";
+  });
+})();
+</script>
+
+<header class="top"><div class="topin">
+  <div class="brand"><span class="dot"></span>Repaso Álgebra <small>Álgebra Lineal · FIUBA</small></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-v="estudiar" aria-selected="true">Estudiar</button>
+    <button role="tab" data-v="practica" aria-selected="false">Práctica</button>
+    <button role="tab" data-v="simulacros" aria-selected="false">Simulacros</button>
+    <button role="tab" data-v="formulario" aria-selected="false">Formulario</button>
+    <button role="tab" data-v="tarjetas" aria-selected="false">Tarjetas</button>
+    <button role="tab" data-v="quiz" aria-selected="false">Autoevaluación</button>
+  </nav>
+  <div class="search"><input id="q" type="search" placeholder="Buscar (ej. simetría, Gram, seudoinversa)" aria-label="Buscar en todo el material"></div>
+</div></header>
+
+<main>
+  <section class="view" id="v-buscar" hidden><div class="results" id="results"></div></section>
+
+  <section class="view" id="v-estudiar">
+    <div class="study">
+      <aside class="route"><ol id="route"></ol></aside>
+      <article class="module" id="module"></article>
+    </div>
+  </section>
+
+  <section class="view" id="v-practica" hidden>
+    <div class="quiz">
+      <div class="toolbar">
+        <select id="pr-tipo" aria-label="Tipo de ejercicio"></select>
+        <button class="btn" id="pr-otro">Cambiar ejercicio</button>
+      </div>
+      <div id="pr"></div>
+      <p class="counter">Los números cambian cada vez. Podés escribir 3, −0,5, 3/4 o 2√5 (también «2raiz5»).</p>
+    </div>
+  </section>
+
+  <section class="view" id="v-simulacros" hidden>
+    <div class="quiz">
+      <div class="toolbar">
+        <select id="sm-sel" aria-label="Elegir simulacro"></select>
+        <span class="clock" id="sm-t">3:00:00</span>
+        <button class="btn" id="sm-go">Arrancar el reloj</button>
+        <button class="btn" id="sm-clear">Borrar mis notas</button>
+      </div>
+      <p>Resolvelo en papel antes de abrir los pasos. Los enunciados son propios, armados con la estructura de los parciales de 2022 y 2024.</p>
+      <div id="sm"></div>
+      <p id="sm-res"></p>
+    </div>
+  </section>
+
+  <section class="view" id="v-formulario" hidden></section>
+
+  <section class="view" id="v-tarjetas" hidden>
+    <div class="flash">
+      <div class="toolbar">
+        <select id="fc-mod" aria-label="Filtrar tarjetas por unidad"></select>
+        <label><input type="checkbox" id="fc-pend"> Solo las que marqué para repasar</label>
+        <span class="counter" id="fc-count"></span>
+      </div>
+      <div class="card" id="card" tabindex="0" role="button" aria-label="Dar vuelta la tarjeta"></div>
+      <div class="flashbtns">
+        <button class="btn" id="fc-prev">← Anterior</button>
+        <button class="btn bad" id="fc-no">Repasar</button>
+        <button class="btn ok" id="fc-yes">La sé</button>
+        <button class="btn" id="fc-next">Siguiente →</button>
+        <button class="btn" id="fc-shuf">Mezclar</button>
+      </div>
+      <div class="bar"><i id="fc-bar"></i></div>
+      <p class="counter" id="fc-known" style="text-align:center"></p>
+    </div>
+  </section>
+
+  <section class="view" id="v-quiz" hidden>
+    <div class="quiz">
+      <div class="toolbar">
+        <select id="qz-mod" aria-label="Filtrar preguntas por unidad"></select>
+        <button class="btn" id="qz-restart">Empezar de nuevo</button>
+        <span class="counter" id="qz-count"></span>
+      </div>
+      <div id="qz"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const r=String.raw;
+/* m("1 2;3 4") arma una matriz; vec("1 2 3") un vector columna */
+const m=s=>"\\begin{pmatrix}"+s.split(";").map(f=>f.trim().split(/\s+/).join("&")).join("\\\\")+"\\end{pmatrix}";
+const vec=s=>m(s.trim().split(/\s+/).join(";"));
+
+/* ---------- contenido: unidades (p = parcial según el corte que se vio en 2022 y 2024) ---------- */
+const M=[
+{id:"mapa",t:"Mapa de la materia",src:"Empezá acá",c:"#0b6e8a",part:"",
+intro:"Qué entra en cada parcial, qué se tomó en los exámenes que se pudieron encontrar y en qué orden conviene estudiar.",
+s:[
+["La idea en una frase",r`<p>Álgebra Lineal estudia <b>espacios vectoriales</b> y las <b>funciones lineales</b> entre ellos. El primer parcial es sobre describir subespacios y transformaciones, y medir distancias. El segundo busca la <b>base más cómoda</b> para cada matriz: autovectores si es diagonalizable, vectores singulares si no lo es.</p>
+<div class="tw"><table><tr><th>Bloque</th><th>Unidades</th><th>Pregunta central</th></tr>
+<tr><td><b>1.<sup>er</sup> parcial</b></td><td>U1 a U6</td><td>¿Qué vectores hay en este subespacio, qué hace esta transformación y cuál es el punto más cercano?</td></tr>
+<tr><td><b>2.º parcial</b></td><td>U7 a U10</td><td>¿En qué base la matriz se vuelve diagonal y qué me dice eso?</td></tr>
+<tr><td><b>Complemento</b></td><td>U11</td><td>Ecuaciones diferenciales. Estaba en el programa de 2020, pero no en los contenidos mínimos del plan 2023 de Civil</td></tr></table></div>
+<div class="tip">El corte entre parciales no es oficial: sale de los exámenes de abajo y puede cambiar según la cátedra. En el programa de 2020, por ejemplo, autovalores entraba en la primera evaluación. Confirmalo con tu curso.</div>`],
+["Qué se tomó",r`<p>Son tres exámenes de Álgebra II, el nombre anterior de la materia. La muestra es chica: sirve para ordenar prioridades, no para descartar temas.</p>
+<div class="tw"><table><tr><th>Ej.</th><th>1.<sup>er</sup> parcial y recuperatorio, 1C 2022</th><th>2.º parcial, 1C 2024</th></tr>
+<tr><td>1</td><td>Construir un subespacio \(U\) de \(\mathbb R^4\) con condiciones de suma e intersección. ¿Es único?</td><td>Valores de un parámetro para que una matriz \(3\times3\) sea diagonalizable</td></tr>
+<tr><td>2</td><td>Hallar todas las soluciones de \(T(v)=w\), con \(T\) en polinomios o en matrices simétricas</td><td>Matriz \(2\times2\): deducir un determinante a partir de la traza y otro determinante</td></tr>
+<tr><td>3</td><td>Simetría respecto de un plano en la dirección de una recta: imagen de un subespacio</td><td>Construir una matriz simétrica con condiciones sobre autovalores y autovectores</td></tr>
+<tr><td>4</td><td>Distancia de un vector a un subespacio con un producto interno dado</td><td>Seudoinversa de Moore-Penrose</td></tr>
+<tr><td>5</td><td>Recta de cuadrados mínimos</td><td>Parábola de cuadrados mínimos</td></tr></table></div>
+<div class="key">En los dos exámenes de 2022 se repitieron los <b>mismos cinco tipos de ejercicio</b>. Y cuadrados mínimos volvió a aparecer en el segundo parcial: no lo sueltes después del primero.</div>
+<p>Los simulacros de esta página siguen esa estructura, con enunciados propios.</p>`],
+["Plan de estudio",r`<p>Contá las sesiones para atrás desde la fecha del parcial. Cada una es de unas 2 horas.</p>
+<div class="tw"><table><tr><th>Sesión</th><th>1.<sup>er</sup> parcial</th><th>2.º parcial</th></tr>
+<tr><td>1</td><td>U1 y U2: bases, coordenadas, suma e intersección</td><td>U7: autovalores y diagonalización con parámetro</td></tr>
+<tr><td>2</td><td>U3: núcleo, imagen, \(T(v)=w\)</td><td>U7: traza, determinante, polinomios de matrices</td></tr>
+<tr><td>3</td><td>U4: proyecciones y simetrías</td><td>U8: matrices simétricas y ortogonales</td></tr>
+<tr><td>4</td><td>U5: producto interno y distancia</td><td>U9 y U10: formas cuadráticas y valores singulares</td></tr>
+<tr><td>5</td><td>U6: cuadrados mínimos</td><td>U10 y U6: seudoinversa y cuadrados mínimos</td></tr>
+<tr><td>6</td><td>Simulacro A con reloj</td><td>Simulacro A con reloj</td></tr>
+<tr><td>7</td><td>Repasar los errores y Simulacro B</td><td>Repasar los errores y Simulacro B</td></tr></table></div>
+<div class="key"><b>Método por unidad:</b> 1) leé la idea; 2) tapá el ejemplo y rehacelo en papel; 3) andá a Práctica hasta que salgan tres seguidos; 4) hacé Tarjetas y Autoevaluación; 5) marcala como repasada.</div>`],
+["De dónde sale",r`<ul>
+<li>Programa y planificación de Álgebra II 81.02, 2020 (<a href="https://cms.fi.uba.ar/uploads/8102_abc54c1706.pdf" target="_blank" rel="noopener">PDF de FIUBA</a>).</li>
+<li>Contenidos mínimos de Álgebra Lineal en el plan 2023 de Ingeniería Civil (<a href="https://cms.fi.uba.ar/uploads/RESCD_2023_720_Civil_Plan_2023_Aprobacion_6e607f13ca_6d88fe31d5.pdf" target="_blank" rel="noopener">PDF de FIUBA</a>).</li>
+<li>Exámenes subidos por estudiantes: <a href="https://www.studocu.com/es-ar/document/universidad-de-buenos-aires/algebra-ii-a/parciales-resueltos/64271646" target="_blank" rel="noopener">primer parcial 2022</a> y <a href="https://www.studocu.com/es-ar/document/universidad-de-buenos-aires/algebra-ii-a/resolucion-2-parcial/100086520" target="_blank" rel="noopener">segundo parcial 2024</a>.</li></ul>
+<p>Esta página es un repaso propio, no material de la cátedra. Más parciales para practicar, escaneados: <a href="https://www.altillo.com/examenes/uba/ingenieria/index.asp" target="_blank" rel="noopener">Altillo, Ingeniería UBA</a>.</p>`]
+]},
+
+{id:"u1",t:"Espacios, bases y coordenadas",src:"Unidad 1",c:"#2a6fdb",part:"1.er parcial",
+intro:"El idioma de toda la materia. Cualquier espacio de dimensión n se puede trabajar como si fuera ℝⁿ, usando coordenadas.",
+s:[
+["Subespacio",r`<p>\(S\subseteq V\) es subespacio si cumple tres cosas: contiene al \(0_V\), es cerrado para la suma y es cerrado para el producto por escalares.</p>
+<p>Hay dos formas de describirlo y tenés que poder pasar de una a la otra:</p>
+<ul><li><b>Por generadores</b>: \(S=\operatorname{gen}\{v_1,\dots,v_k\}\). Es cómodo para sumar.</li>
+<li><b>Por ecuaciones</b>: \(S=\{x:\ Ax=0\}\). Es cómodo para intersecar.</li></ul>
+<div class="tip">Si la ecuación no está igualada a cero, como \(x+y=1\), no es subespacio: no contiene al \(0\).</div>`],
+["Independencia, base y dimensión",r`<ul><li>\(\{v_1,\dots,v_k\}\) es <b>linealmente independiente</b> si \(a_1v_1+\dots+a_kv_k=0\) sólo con todos los \(a_i=0\).</li>
+<li><b>Base</b>: independiente y generadora. La <b>dimensión</b> es la cantidad de vectores de cualquier base.</li>
+<li>En un espacio de dimensión \(n\), \(n\) vectores independientes ya son base.</li></ul>
+<div class="tw"><table><tr><th>Espacio</th><th>Dimensión</th><th>Base canónica</th></tr>
+<tr><td>\(\mathbb R^n\)</td><td>\(n\)</td><td>\(e_1,\dots,e_n\)</td></tr>
+<tr><td>\(\mathbb R_n[x]\) (grado hasta \(n\))</td><td>\(n+1\)</td><td>\(1,x,\dots,x^n\)</td></tr>
+<tr><td>\(\mathbb R^{m\times n}\)</td><td>\(m\,n\)</td><td>\(E_{ij}\)</td></tr>
+<tr><td>Simétricas de \(2\times2\)</td><td>3</td><td>\(E_{11},\ E_{12}+E_{21},\ E_{22}\)</td></tr></table></div>
+<div class="ex">¿Son independientes \(1+x,\ x+x^2,\ 1-x^2\)? En coordenadas: \((1,1,0),(0,1,1),(1,0,-1)\). El primero menos el segundo da el tercero, así que son dependientes.</div>`],
+["Coordenadas y cambio de base",r`<p>Si \(B=\{v_1,\dots,v_n\}\) y \(v=a_1v_1+\dots+a_nv_n\), entonces \([v]^B=(a_1,\dots,a_n)^T\).</p>
+<p>La <b>matriz de cambio de coordenadas</b> \(M_B^C\) toma coordenadas en \(B\) y devuelve coordenadas en \(C\):</p>
+\[[v]^C=M_B^C\,[v]^B,\qquad M_B^C=\Big(\,[v_1]^C\ \cdots\ [v_n]^C\Big),\qquad M_C^B=(M_B^C)^{-1}\]
+<div class="ex">\(B=\{(1,1),(1,-1)\}\), \(v=(3,1)\). Planteo \(a+b=3\), \(a-b=1\): \([v]^B=(2,1)^T\). La matriz fácil es \(M_B^E=${m("1 1;1 -1")}\), con los vectores de \(B\) en columnas.</div>
+<div class="tip">La matriz con los vectores de \(B\) en columnas va de \(B\) a la canónica, no al revés. Para comprobarlo, aplicala a \((1,0,\dots)^T\): tiene que dar \(v_1\).</div>`]
+]},
+
+{id:"u2",t:"Suma, intersección y subespacios de una matriz",src:"Unidad 2 · se tomó en 2022",c:"#2a6fdb",part:"1.er parcial",
+intro:"El ejercicio 1 de los parciales de 2022: dados S₁ y S₂, construir un subespacio que cumpla condiciones y decidir si es único.",
+s:[
+["Los cuatro subespacios de una matriz",r`<p>Para \(A\in\mathbb R^{m\times n}\) de rango \(r\):</p>
+<div class="tw"><table><tr><th>Subespacio</th><th>Vive en</th><th>Dimensión</th><th>Cómo saco una base</th></tr>
+<tr><td>\(\operatorname{Col}(A)\)</td><td>\(\mathbb R^m\)</td><td>\(r\)</td><td>Columnas de \(A\) (las originales) donde hay pivote</td></tr>
+<tr><td>\(\operatorname{Fil}(A)=\operatorname{Col}(A^T)\)</td><td>\(\mathbb R^n\)</td><td>\(r\)</td><td>Filas no nulas de la forma escalonada</td></tr>
+<tr><td>\(\operatorname{Nul}(A)\)</td><td>\(\mathbb R^n\)</td><td>\(n-r\)</td><td>Resolver \(Ax=0\), un vector por variable libre</td></tr>
+<tr><td>\(\operatorname{Nul}(A^T)\)</td><td>\(\mathbb R^m\)</td><td>\(m-r\)</td><td>Resolver \(A^Tx=0\)</td></tr></table></div>
+<p>Con el producto canónico, \(\operatorname{Nul}(A)=\operatorname{Fil}(A)^\perp\) y \(\operatorname{Nul}(A^T)=\operatorname{Col}(A)^\perp\).</p>
+<div class="ex">\(A=${m("1 2 0 1;0 0 1 1;1 2 1 2")}\). La fila 3 es la suma de las otras dos: \(r=2\). \(\operatorname{Col}(A)=\operatorname{gen}\{(1,0,1),(0,1,1)\}\). \(\operatorname{Nul}(A)=\operatorname{gen}\{(-2,1,0,0),(-1,0,-1,1)\}\).</div>
+<p><b>Compatibilidad</b>: \(Ax=b\) tiene solución si y sólo si \(b\in\operatorname{Col}(A)\). Si \(x_p\) es una solución, todas son \(x_p+\operatorname{Nul}(A)\).</p>`],
+["Suma e intersección",r`<ul><li><b>Suma</b>: junto los generadores de los dos y saco los que sobran.</li>
+<li><b>Intersección</b>: escribo un vector genérico de uno con sus generadores y le pido que cumpla las ecuaciones del otro.</li></ul>
+\[\dim(S_1+S_2)=\dim S_1+\dim S_2-\dim(S_1\cap S_2)\]
+<p>La suma es <b>directa</b> (\(S_1\oplus S_2\)) cuando \(S_1\cap S_2=\{0\}\). Ahí cada vector de la suma se escribe de una única forma.</p>
+<div class="ex">\(S_1=\{x+y+z=0\}\), \(S_2=\operatorname{gen}\{(1,1,0),(0,1,1)\}\). Genérico de \(S_2\): \((a,a+b,b)\). Le pido la ecuación: \(2a+2b=0\), entonces \(S_1\cap S_2=\operatorname{gen}\{(1,0,-1)\}\). Dimensión de la suma: \(2+2-1=3\), o sea \(\mathbb R^3\).</div>`],
+["Construir un subespacio U pedido",r`<p>El ejercicio típico: «hallar \(U\) tal que \(U\oplus S_1=U\oplus S_2=V\)».</p>
+<ol><li><b>Dimensión</b>: sale de la fórmula. Por ejemplo, \(\dim U=\dim V-\dim S_1\).</li>
+<li><b>Candidatos</b>: probá con vectores canónicos que no estén en \(S_1\) ni en \(S_2\).</li>
+<li><b>Verificación</b>: armá la matriz con la base de \(S_1\) y la de \(U\). El rango tiene que ser \(\dim V\). Repetí con \(S_2\).</li>
+<li><b>Unicidad</b>: mostrá otro \(U\) distinto que también cumpla. Un complemento sólo es único en los casos triviales.</li></ol>
+<div class="tip">«¿Es único?» se contesta con otro ejemplo concreto, no con «hay infinitos». Escribí los dos subespacios y por qué son distintos.</div>`]
+]},
+
+{id:"u3",t:"Transformaciones lineales",src:"Unidad 3 · se tomó en 2022",c:"#2a6fdb",part:"1.er parcial",
+intro:"Núcleo, imagen y matriz asociada. El ejercicio 2 de 2022: encontrar todos los v con T(v) = w cuando el espacio es de polinomios o de matrices.",
+s:[
+["Lo básico",r`<p>\(T:V\to W\) es lineal si \(T(u+v)=T(u)+T(v)\) y \(T(\lambda v)=\lambda T(v)\). Queda determinada por lo que hace en una base.</p>
+<ul><li>\(\operatorname{Nu}(T)=\{v:\ T(v)=0\}\), subespacio de \(V\).</li><li>\(\operatorname{Im}(T)=\operatorname{gen}\{T(v_1),\dots,T(v_n)\}\), subespacio de \(W\).</li></ul>
+\[\dim V=\dim\operatorname{Nu}(T)+\dim\operatorname{Im}(T)\]
+<div class="tw"><table><tr><th>Es…</th><th>si y sólo si</th></tr>
+<tr><td>Inyectiva (monomorfismo)</td><td>\(\operatorname{Nu}(T)=\{0\}\)</td></tr>
+<tr><td>Suryectiva (epimorfismo)</td><td>\(\operatorname{Im}(T)=W\)</td></tr>
+<tr><td>Biyectiva (isomorfismo)</td><td>las dos; si \(\dim V=\dim W\), alcanza con una</td></tr></table></div>
+<div class="tip">Una lineal de un espacio más grande a uno más chico nunca es inyectiva, y de uno más chico a uno más grande nunca es suryectiva. Sale directo del teorema de la dimensión.</div>`],
+["Matriz asociada",r`\[[T]_B^C=\Big(\,[T(v_1)]^C\ \cdots\ [T(v_n)]^C\Big),\qquad [T(v)]^C=[T]_B^C\,[v]^B\]
+<p>Cambio de bases: \([T]_{B'}^{C'}=M_C^{C'}\,[T]_B^C\,M_{B'}^B\). Se lee de derecha a izquierda: entro en \(B'\), paso a \(B\), aplico \(T\), salgo de \(C\) a \(C'\).</p>
+<div class="ex">\(T(x,y,z)=(x+y,\,y+z)\), \(B=\{(1,0,0),(1,1,0),(1,1,1)\}\), \(C=\{(1,1),(1,-1)\}\). Las imágenes son \((1,0),(2,1),(2,2)\). En coordenadas de \(C\) quedan como columnas: \([T]_B^C=${m("1/2 3/2 2;1/2 1/2 0")}\).</div>`],
+["Resolver T(v) = w",r`<ol><li>Escribí \([T]_B^C\) y \([w]^C\).</li>
+<li>Resolvé el sistema \([T]_B^C\,x=[w]^C\). Si es incompatible, \(w\notin\operatorname{Im}(T)\) y no hay solución.</li>
+<li>La solución es \(x_p+\operatorname{Nul}([T]_B^C)\), <b>en coordenadas de \(B\)</b>.</li>
+<li><b>Traducí</b> al espacio original: armá los polinomios o las matrices con esas coordenadas.</li></ol>
+<div class="tip">El error más común es dejar la respuesta en coordenadas. Si \(V=\mathbb R_2[x]\), la respuesta es un conjunto de polinomios.</div>
+<div class="ex">\(T:\mathbb R_2[x]\to\mathbb R^2\), \(T(p)=(p(0),\,p(1))\). Busco \(T(p)=(1,3)\) con \(p=a+bx+cx^2\): \(a=1\), \(b+c=2\). Solución: \(p=1+2x+\lambda(x^2-x)\). El núcleo es \(\operatorname{gen}\{x^2-x\}\).</div>`]
+]},
+
+{id:"u4",t:"Proyecciones y simetrías",src:"Unidad 4 · se tomó en 2022",c:"#2a6fdb",part:"1.er parcial",
+intro:"Dos transformaciones que se construyen con una suma directa V = S₁ ⊕ S₂. Casi todo sale de una sola cuenta: partir el vector en dos.",
+s:[
+["Definición",r`<p>Si \(V=S_1\oplus S_2\), cada \(v\) se escribe de forma única como \(v=s_1+s_2\).</p>
+<div class="tw"><table><tr><th></th><th>Proyección \(\Pi\) sobre \(S_1\) en la dirección de \(S_2\)</th><th>Simetría \(\Sigma\) respecto de \(S_1\) en la dirección de \(S_2\)</th></tr>
+<tr><td>Fórmula</td><td>\(\Pi(v)=s_1\)</td><td>\(\Sigma(v)=s_1-s_2\)</td></tr>
+<tr><td>En \(S_1\)</td><td>deja igual</td><td>deja igual</td></tr>
+<tr><td>En \(S_2\)</td><td>manda a \(0\)</td><td>cambia el signo</td></tr>
+<tr><td>Se reconoce porque</td><td>\(\Pi^2=\Pi\)</td><td>\(\Sigma^2=I\)</td></tr></table></div>
+\[\Sigma=2\Pi-I\]
+<p>En una base \(B\) que junta la de \(S_1\) y la de \(S_2\), las dos matrices son diagonales: con unos y ceros la proyección, con unos y menos unos la simetría.</p>`],
+["El atajo cuando S₁ es un plano",r`<p>Si \(S_1=\{x:\ n\cdot x=0\}\) y \(S_2=\operatorname{gen}\{d\}\) (con \(n\cdot d\ne0\)), busco cuánto hay que moverse en la dirección de \(d\) para caer en el plano:</p>
+\[\Pi(v)=v-\frac{n\cdot v}{n\cdot d}\,d\]
+\[\Sigma(v)=v-2\,\frac{n\cdot v}{n\cdot d}\,d\]
+<div class="ex">Plano \(z=0\), dirección \((1,1,1)\). \(n=(0,0,1)\), \(n\cdot d=1\), \(n\cdot v=z\). Entonces \(\Pi(x,y,z)=(x-z,\,y-z,\,0)\) y \(\Sigma(x,y,z)=(x-2z,\,y-2z,\,-z)\).</div>
+<div id="fig-sim"></div>`],
+["Imagen de un subespacio",r`<p>Para hallar \(\Sigma(W)\) con \(W=\operatorname{gen}\{w_1,w_2\}\), alcanza con las imágenes de los generadores: \(\Sigma(W)=\operatorname{gen}\{\Sigma(w_1),\Sigma(w_2)\}\).</p>
+<p>Como \(\Sigma\) es biyectiva, conserva la dimensión. Con \(\Pi\) puede bajar.</p>
+<div class="tip">Verificación de 10 segundos: aplicá tu fórmula a \(d\) y a un vector del plano. La simetría tiene que dar \(-d\) y el mismo vector.</div>`]
+]},
+
+{id:"u5",t:"Producto interno, distancia y Gram-Schmidt",src:"Unidad 5 · se tomó en 2022",c:"#2a6fdb",part:"1.er parcial",
+intro:"Con un producto interno se pueden medir longitudes y ángulos. El ejercicio típico es la distancia a un subespacio con un producto que no es el canónico.",
+s:[
+["Producto interno",r`<p>En un espacio real es una función \(\langle u,v\rangle\) lineal en cada variable, simétrica y con \(\langle v,v\rangle\gt0\) si \(v\ne0\). En \(\mathbb C\) se pide \(\langle u,v\rangle=\overline{\langle v,u\rangle}\).</p>
+\[\|v\|=\sqrt{\langle v,v\rangle},\qquad \operatorname{d}(u,v)=\|u-v\|,\qquad |\langle u,v\rangle|\le\|u\|\,\|v\|\]
+<p>En \(\mathbb R^n\) todos son de la forma \(\langle u,v\rangle=u^TG\,v\), con \(G\) <b>simétrica y definida positiva</b>. \(G\) es la matriz de Gram: \(G_{ij}=\langle e_i,e_j\rangle\).</p>
+<div class="ex">\(G=${m("2 1;1 k")}\) define un producto interno si y sólo si \(2\gt0\) y \(\det G=2k-1\gt0\), o sea \(k\gt\frac12\).</div>
+<div class="tip">Si el enunciado da un producto interno, <b>toda</b> la cuenta va con ese: ortogonalidad, normas y proyección. Mezclarlo con el canónico en un solo paso arruina el ejercicio.</div>`],
+["Proyección ortogonal y distancia",r`<p>La proyección ortogonal \(P_S(v)\) es el punto de \(S\) más cercano a \(v\). Se caracteriza por \(P_S(v)\in S\) y \(v-P_S(v)\perp S\).</p>
+<p>Si \(\{u_1,\dots,u_k\}\) es base <b>ortogonal</b> de \(S\):</p>
+\[P_S(v)=\sum_{i=1}^k\frac{\langle v,u_i\rangle}{\langle u_i,u_i\rangle}\,u_i,\qquad \operatorname{d}(v,S)=\|v-P_S(v)\|=\|P_{S^\perp}(v)\|\]
+<p><b>Atajo</b>: si \(S^\perp\) tiene dimensión menor, proyectá sobre \(S^\perp\) y restá.</p>
+<div class="ex">Canónico, \(S=\{x+y+z=0\}\), \(v=(3,0,0)\). \(S^\perp=\operatorname{gen}\{(1,1,1)\}\) y \(P_{S^\perp}(v)=\frac33(1,1,1)\). Entonces \(\operatorname{d}(v,S)=\sqrt3\) y \(P_S(v)=(2,-1,-1)\).</div>
+<p>Si la base no es ortogonal, podés resolver las <b>ecuaciones normales</b>: \(\langle v-(a_1w_1+\dots+a_kw_k),\,w_j\rangle=0\) para cada \(j\).</p>`],
+["Gram-Schmidt y QR",r`<p>Convierte una base \(\{w_1,\dots,w_k\}\) en una ortogonal del mismo subespacio, restando lo que ya está cubierto:</p>
+\[u_1=w_1,\qquad u_j=w_j-\sum_{i\lt j}\frac{\langle w_j,u_i\rangle}{\langle u_i,u_i\rangle}\,u_i\]
+<div class="ex">\(w_1=(1,1,0)\), \(w_2=(1,0,1)\). \(u_2=(1,0,1)-\frac12(1,1,0)=(\frac12,-\frac12,1)\), que reemplazo por \((1,-1,2)\) para no arrastrar fracciones.</div>
+<p>Si normalizás y ponés los vectores en columnas, \(A=QR\) con \(Q^TQ=I\) y \(R=Q^TA\) triangular superior con diagonal positiva. En el ejemplo, \(R=${m("\\sqrt2 \\frac1{\\sqrt2};0 \\frac{\\sqrt6}2")}\).</p>`]
+]},
+
+{id:"u6",t:"Cuadrados mínimos",src:"Unidad 6 · se tomó en 2022 y 2024",c:"#2a6fdb",part:"1.er parcial",
+intro:"Cuando Ax = b no tiene solución, se busca la x que deja el menor error. Apareció en los tres exámenes: es el ejercicio más predecible.",
+s:[
+["Ecuaciones normales",r`<p>\(A\hat x\) tiene que ser la proyección de \(b\) sobre \(\operatorname{Col}(A)\), así que el error \(b-A\hat x\) es ortogonal a todas las columnas:</p>
+\[A^TA\,\hat x=A^Tb\]
+<ul><li>Siempre tiene solución. Es <b>única</b> si y sólo si las columnas de \(A\) son independientes.</li>
+<li>Error: \(\|b-A\hat x\|\).</li>
+<li>Con columnas independientes, la matriz de proyección es \(P=A(A^TA)^{-1}A^T\). Cumple \(P^2=P\) y \(P^T=P\).</li>
+<li>Con \(A=QR\) queda \(R\hat x=Q^Tb\).</li></ul>`],
+["Ajustar una curva",r`<p>Cada dato \((x_i,y_i)\) es una ecuación, y cada incógnita del modelo es una columna.</p>
+<div class="tw"><table><tr><th>Modelo</th><th>Fila \(i\) de \(A\)</th><th>Incógnitas</th></tr>
+<tr><td>\(y=b+mx\)</td><td>\((1,\ x_i)\)</td><td>\((b,m)\)</td></tr>
+<tr><td>\(y=a+bx+cx^2\)</td><td>\((1,\ x_i,\ x_i^2)\)</td><td>\((a,b,c)\)</td></tr>
+<tr><td>\(y=a\,e^{bx}\)</td><td>\((1,\ x_i)\), con \(\ln y_i\) a la derecha</td><td>\((\ln a,\ b)\)</td></tr></table></div>
+<p>Para la recta, las normales quedan directamente con sumas:</p>
+\[${m("n \\sum{x_i};\\sum{x_i} \\sum{x_i^2}")}${vec("b m")}=${vec("\\sum{y_i} \\sum{x_iy_i}")}\]
+<div class="ex">Datos \((0,1),(1,3),(2,4)\): \(3b+3m=8\) y \(3b+5m=11\). Da \(m=\frac32\), \(b=\frac76\). Errores: \(-\frac16,\ \frac13,\ -\frac16\), que suman 0.</div>
+<div class="tip">Si el modelo tiene término independiente, los errores tienen que sumar 0. Es la verificación más rápida que hay: hacela siempre.</div>`]
+]},
+{id:"u7",t:"Autovalores y diagonalización",src:"Unidad 7 · se tomó en 2024",c:"#b4541f",part:"2.º parcial",
+intro:"Buscar direcciones que la matriz sólo estira. Dos de los cinco ejercicios de 2024 salen de esta unidad.",
+s:[
+["Definiciones",r`<p>\(Av=\lambda v\) con \(v\ne0\). Los autovalores son las raíces de \(p_A(\lambda)=\det(A-\lambda I)\), y el autoespacio es \(S_\lambda=\operatorname{Nul}(A-\lambda I)\).</p>
+\[\operatorname{tr}A=\sum\lambda_i,\qquad \det A=\prod\lambda_i\]
+<p>Las dos cuentan los autovalores con multiplicidad y en \(\mathbb C\). En \(2\times2\): \(p_A(\lambda)=\lambda^2-(\operatorname{tr}A)\lambda+\det A\).</p>
+<div class="ex">\(A=${m("4 1;2 3")}\): traza 7, determinante 10, autovalores 5 y 2. \(S_5=\operatorname{gen}\{(1,1)\}\), \(S_2=\operatorname{gen}\{(1,-2)\}\).</div>
+<p>Mirá cómo se mueven las direcciones propias en el laboratorio de la <a href="#" data-ir="u10">unidad 10</a>.</p>`],
+["Cuándo es diagonalizable",r`<p>\(A=PDP^{-1}\), con autovectores en las columnas de \(P\) y los autovalores en \(D\) <b>en el mismo orden</b>.</p>
+<ul><li>\(1\le m_g(\lambda)\le m_a(\lambda)\), donde \(m_g(\lambda)=\dim S_\lambda=n-\operatorname{rg}(A-\lambda I)\).</li>
+<li><b>Es diagonalizable si y sólo si \(m_g=m_a\) para cada autovalor</b> (y todas las raíces están en el cuerpo).</li>
+<li>Con \(n\) autovalores distintos es automático. Con repetidos hay que revisar.</li></ul>
+<p><b>Ejercicio con parámetro</b>:</p>
+<ol><li>Autovalores en función de \(a\).</li><li>¿Para qué \(a\) se repite alguno? Fuera de esos valores, es diagonalizable.</li><li>En cada valor crítico, calculá \(\operatorname{rg}(A-\lambda I)\) y compará \(m_g\) con \(m_a\).</li></ol>
+<div class="tip">Autovalor repetido <b>no</b> significa «no diagonalizable»: \(I\) tiene un único autovalor y ya es diagonal. En cambio \(${m("2 1;0 2")}\) no es diagonalizable.</div>`],
+["Polinomios y potencias de matrices",r`<p>Si \(Av=\lambda v\), el mismo \(v\) sirve para todo lo que se arma con \(A\):</p>
+<div class="tw"><table><tr><th>Matriz</th><th>Autovalor</th></tr>
+<tr><td>\(A^k\)</td><td>\(\lambda^k\)</td></tr><tr><td>\(A^{-1}\)</td><td>\(1/\lambda\)</td></tr><tr><td>\(A+cI\)</td><td>\(\lambda+c\)</td></tr><tr><td>\(q(A)\), con \(q\) polinomio</td><td>\(q(\lambda)\)</td></tr></table></div>
+<ul><li>\(\det q(A)=\prod q(\lambda_i)\). Así se calculan determinantes de cosas como \(A^2+6A\) sin conocer \(A\).</li>
+<li><b>Cayley-Hamilton</b>: \(p_A(A)=0\). Despejando sale \(A^{-1}\) como polinomio en \(A\).</li>
+<li>\(A^k=PD^kP^{-1}\). Si \(|\lambda|\lt1\), esa componente se va a 0.</li></ul>`]
+]},
+
+{id:"u8",t:"Matrices simétricas, hermíticas y ortogonales",src:"Unidad 8 · se tomó en 2024",c:"#b4541f",part:"2.º parcial",
+intro:"Las simétricas son las mejores: siempre se diagonalizan, y con una base ortonormal.",
+s:[
+["Teorema espectral",r`<p>Si \(A\) es real y simétrica (o compleja y hermítica, \(A^H=A\)):</p>
+<ul><li>todos sus autovalores son <b>reales</b>;</li><li>autovectores de autovalores distintos son <b>ortogonales</b>;</li><li>\(A=QDQ^T\) con \(Q\) ortogonal (\(A=UDU^H\) con \(U\) unitaria).</li></ul>
+<div class="ex">\(A=${m("0 1 1;1 0 1;1 1 0")}\): autovalores \(2,-1,-1\). \(S_2=\operatorname{gen}\{(1,1,1)\}\) y \(S_{-1}=\{x+y+z=0\}\). Dentro de \(S_{-1}\) elijo una base ortogonal: \((1,-1,0)\) y \((1,1,-2)\). Normalizo y armo \(Q\).</div>
+<div class="tip">Dentro de un mismo autoespacio, los autovectores no salen ortogonales solos. Ahí hay que hacer Gram-Schmidt.</div>`],
+["Construir una simétrica con condiciones",r`<ol><li>Anotá los autovectores y autovalores que da el enunciado.</li>
+<li>Los autoespacios que faltan son el <b>complemento ortogonal</b> de los que tenés.</li>
+<li>Los autovalores que faltan salen de la traza o del determinante.</li>
+<li>Armá \(A\) con proyecciones, sin invertir ninguna matriz:</li></ol>
+\[A=\lambda_1P_{S_1}+\lambda_2P_{S_2}+\cdots,\qquad P_{\operatorname{gen}\{u\}}=\frac{uu^T}{u^Tu}\]
+<p>Con sólo dos autovalores, si \(P\) proyecta sobre \(S_1\): \(A=\lambda_1P+\lambda_2(I-P)\).</p>
+<div class="ex">La matriz de arriba: \(P=\frac13${m("1 1 1;1 1 1;1 1 1")}\), y \(2P-(I-P)=3P-I\) da exactamente \(A\).</div>`],
+["Matrices ortogonales",r`<p>\(Q^TQ=I\): columnas ortonormales, conserva normas y ángulos, \(\det Q=\pm1\) y autovalores de módulo 1.</p>
+<div class="tw"><table><tr><th>En \(\mathbb R^3\)</th><th>Qué es</th><th>Cómo sigo</th></tr>
+<tr><td>\(\det Q=1\)</td><td>Rotación</td><td>Eje: \(\operatorname{Nul}(Q-I)\). Ángulo: \(\cos\theta=\frac{\operatorname{tr}Q-1}2\)</td></tr>
+<tr><td>\(\det Q=-1\) y \(Q=Q^T\)</td><td>Simetría ortogonal respecto de un plano, o \(-I\)</td><td>Plano: \(\operatorname{Nul}(Q-I)\). Con normal unitaria \(n\): \(Q=I-2nn^T\)</td></tr>
+<tr><td>\(\det Q=-1\) y \(Q\ne Q^T\)</td><td>Rotación compuesta con simetría</td><td>Eje: \(\operatorname{Nul}(Q+I)\)</td></tr></table></div>
+<p><b>Hermítica</b>: \(${m("2 i;-i 2")}\) tiene autovalores 3 y 1, con autovectores \((i,1)\) y \((-i,1)\). Para verificar que son ortogonales, conjugá uno de los dos.</p>`]
+]},
+
+{id:"u9",t:"Formas cuadráticas",src:"Unidad 9 · en el programa 2020",c:"#b4541f",part:"2.º parcial",
+intro:"Polinomios de grado 2 escritos como xᵀAx. Los autovalores dicen el signo, la forma de las curvas y los extremos.",
+s:[
+["Matriz y signo",r`<p>\(Q(x)=x^TAx\) con \(A\) simétrica: los cuadrados van en la diagonal y cada coeficiente cruzado se reparte <b>en mitades</b>.</p>
+<div class="ex">\(Q=2x^2+2xy+2y^2\) tiene matriz \(${m("2 1;1 2")}\) y autovalores 3 y 1: es definida positiva.</div>
+<div class="tw"><table><tr><th>Autovalores</th><th>Clasificación</th></tr>
+<tr><td>Todos \(\gt0\)</td><td>Definida positiva</td></tr><tr><td>Todos \(\ge0\), alguno 0</td><td>Semidefinida positiva</td></tr>
+<tr><td>Todos \(\lt0\)</td><td>Definida negativa</td></tr><tr><td>Todos \(\le0\), alguno 0</td><td>Semidefinida negativa</td></tr>
+<tr><td>De los dos signos</td><td>Indefinida</td></tr></table></div>
+<p>En \(2\times2\) alcanza con el determinante y la traza: \(\det\lt0\) es indefinida; \(\det\gt0\) es definida, con el signo de la traza; \(\det=0\) es semidefinida.</p>`],
+["Ejes principales y curvas de nivel",r`<p>Con \(A=QDQ^T\) y el cambio \(x=Qy\) desaparecen los términos cruzados: \(Q(x)=\lambda_1y_1^2+\lambda_2y_2^2\).</p>
+<div class="ex">\(2x^2+2xy+2y^2=3\) pasa a \(3y_1^2+y_2^2=3\): una elipse con semieje 1 en la dirección \((1,1)\) y semieje \(\sqrt3\) en la dirección \((1,-1)\).</div>
+<p>El autovalor <b>más grande</b> corresponde al semieje <b>más corto</b>: \(\sqrt{c/\lambda}\).</p>`],
+["Extremos con restricción",r`<p>Si \(\lambda_{\min}\) y \(\lambda_{\max}\) son los autovalores extremos de \(A\):</p>
+\[\lambda_{\min}\|x\|^2\ \le\ x^TAx\ \le\ \lambda_{\max}\|x\|^2\]
+<ul><li>Sobre \(\|x\|=1\), el máximo es \(\lambda_{\max}\) y se alcanza en los autovectores unitarios de \(S_{\lambda_{\max}}\). El mínimo, igual con \(\lambda_{\min}\).</li>
+<li>Sobre \(\|x\|=R\), multiplicá por \(R^2\).</li>
+<li>Al revés, con \(A\) definida positiva: sobre \(x^TAx=c\), \(\|x\|^2\) va de \(c/\lambda_{\max}\) a \(c/\lambda_{\min}\).</li></ul>
+<div class="tip">Piden el valor <b>y dónde se alcanza</b>. Los puntos son \(\pm\) el autovector normalizado, o una circunferencia entera si el autoespacio es un plano.</div>`]
+]},
+
+{id:"u10",t:"Valores singulares y seudoinversa",src:"Unidad 10 · se tomó en 2024",c:"#b4541f",part:"2.º parcial",
+intro:"Sirve para cualquier matriz, aunque no sea cuadrada. Toda matriz convierte la circunferencia unitaria en una elipse, y los valores singulares son sus semiejes.",
+s:[
+["La descomposición",r`\[A=U\Sigma V^T\]
+<p>\(U\) (\(m\times m\)) y \(V\) (\(n\times n\)) son ortogonales, y \(\Sigma\) (\(m\times n\)) tiene \(\sigma_1\ge\sigma_2\ge\dots\gt0\) en la diagonal.</p>
+<ol><li>Calculá \(A^TA\) y sus autovalores. \(\sigma_i=\sqrt{\lambda_i}\), de mayor a menor.</li>
+<li>Los autovectores ortonormales de \(A^TA\) son las columnas de \(V\).</li>
+<li>Para cada \(\sigma_i\ne0\): \(u_i=\frac1{\sigma_i}Av_i\).</li>
+<li>Si faltan columnas en \(U\), completá con una base ortonormal de \(\operatorname{Nul}(A^T)\).</li></ol>
+<div class="tip">Los \(u_i\) se calculan con \(Av_i/\sigma_i\), no con los autovectores de \(AA^T\) por separado: el signo tiene que coincidir. Si \(AA^T\) es más chica que \(A^TA\), arrancá por ahí y usá \(v_i=\frac1{\sigma_i}A^Tu_i\).</div>
+<p>De yapa salen los cuatro subespacios: los primeros \(r\) vectores de \(U\) son base de \(\operatorname{Col}(A)\) y el resto de \(\operatorname{Nul}(A^T)\); los primeros \(r\) de \(V\) son base de \(\operatorname{Fil}(A)\) y el resto de \(\operatorname{Nul}(A)\).</p>`],
+["Laboratorio: qué le hace A a la circunferencia",r`<div id="lab"></div>`],
+["Seudoinversa de Moore-Penrose",r`<p>Con la descomposición <b>reducida</b> \(A=U_r\Sigma_rV_r^T\), que usa sólo los \(\sigma_i\ne0\):</p>
+\[A^+=V_r\,\Sigma_r^{-1}\,U_r^T=\sum_{i=1}^r\frac1{\sigma_i}\,v_iu_i^T\]
+<div class="tw"><table><tr><th>Caso</th><th>Atajo</th></tr>
+<tr><td>Columnas independientes</td><td>\(A^+=(A^TA)^{-1}A^T\)</td></tr>
+<tr><td>Filas independientes</td><td>\(A^+=A^T(AA^T)^{-1}\)</td></tr>
+<tr><td>Rango 1</td><td>\(A^+=A^T/\sigma_1^2\), y \(\sigma_1^2\) es la suma de los cuadrados de todos los elementos</td></tr>
+<tr><td>Inversible</td><td>\(A^+=A^{-1}\)</td></tr></table></div>
+<ul><li>\(AA^+\) proyecta ortogonalmente sobre \(\operatorname{Col}(A)\), y \(A^+A\) sobre \(\operatorname{Fil}(A)\).</li>
+<li>\(\hat x=A^+b\) es la solución por cuadrados mínimos <b>de norma mínima</b>.</li></ul>
+<div class="ex">\(A=${m("1 1;1 1;1 1")}\), rango 1, \(\sigma_1^2=6\). \(A^+=\frac16A^T\). Para \(b=(1,2,3)\): \(\hat x=(1,1)\) y \(A\hat x=(2,2,2)\), el promedio de \(b\).</div>`],
+["Norma y mejor aproximación",r`<ul><li>\(\max_{\|x\|=1}\|Ax\|=\sigma_1\), y se alcanza en \(\pm v_1\).</li>
+<li>\(\min_{\|x\|=1}\|Ax\|\) es la raíz del menor autovalor de \(A^TA\). Da 0 si \(\operatorname{Nul}(A)\ne\{0\}\).</li>
+<li>La matriz de rango 1 más parecida a \(A\) es \(\sigma_1u_1v_1^T\).</li></ul>`]
+]},
+
+{id:"u11",t:"Ecuaciones diferenciales lineales",src:"Unidad 11 · confirmá si entra",c:"#6b7680",part:"Complemento",
+intro:"Estaba en el programa de 2020. No figura en los contenidos mínimos de Álgebra Lineal del plan 2023 de Civil. Dejala para el final, salvo que tu curso la dé.",
+s:[
+["Segundo orden con coeficientes constantes",r`<p>\(y''+ay'+by=f\). La solución general es \(y=y_h+y_p\), una traslación de un subespacio de dimensión 2, igual que en \(Ax=b\).</p>
+<div class="tw"><table><tr><th>Raíces de \(r^2+ar+b\)</th><th>\(y_h\)</th></tr>
+<tr><td>Reales distintas</td><td>\(C_1e^{r_1x}+C_2e^{r_2x}\)</td></tr><tr><td>Real doble</td><td>\((C_1+C_2x)e^{rx}\)</td></tr>
+<tr><td>\(\alpha\pm\beta i\)</td><td>\(e^{\alpha x}(C_1\cos\beta x+C_2\operatorname{sen}\beta x)\)</td></tr></table></div>
+<p>Para \(y_p\), proponé algo de la misma forma que \(f\). Si ya es solución de la homogénea, multiplicá por \(x\).</p>
+<div class="ex">\(y''-3y'+2y=e^{3x}\). Propongo \(y_p=Ae^{3x}\): \((9-9+2)A=1\). \(y=C_1e^x+C_2e^{2x}+\frac12e^{3x}\).</div>`],
+["Sistemas",r`<p>\(X'=AX\) con \(A\) diagonalizable: cada autovector da una solución.</p>
+\[X(t)=C_1e^{\lambda_1t}v_1+\dots+C_ne^{\lambda_nt}v_n\]
+<div class="ex">\(A=${m("1 2;2 1")}\), autovalores 3 y \(-1\): \(X(t)=C_1e^{3t}${vec("1 1")}+C_2e^{-t}${vec("1 -1")}\).</div>`]
+]}
+];
+
+/* ---------- formulario ---------- */
+const F=[
+["u1","Bases y coordenadas",r`<p>\([v]^C=M_B^C[v]^B\)</p><p>\(M_B^C=([v_1]^C\cdots[v_n]^C)\)</p><p>\(M_C^B=(M_B^C)^{-1}\)</p>`],
+["u2","Subespacios",r`<p>\(\dim(S+T)=\dim S+\dim T-\dim(S\cap T)\)</p><p>\(\dim\operatorname{Nul}(A)=n-r\)</p><p>\(\operatorname{Nul}(A)=\operatorname{Fil}(A)^\perp\)</p><p>\(\operatorname{Nul}(A^T)=\operatorname{Col}(A)^\perp\)</p>`],
+["u3","Transformaciones",r`<p>\(\dim V=\dim\operatorname{Nu}T+\dim\operatorname{Im}T\)</p><p>\([T(v)]^C=[T]_B^C[v]^B\)</p><p>\([T]_{B'}^{C'}=M_C^{C'}[T]_B^CM_{B'}^B\)</p>`],
+["u4","Proyección y simetría",r`<p>\(\Pi(v)=v-\frac{n\cdot v}{n\cdot d}d\)</p><p>\(\Sigma(v)=v-2\frac{n\cdot v}{n\cdot d}d\)</p><p>\(\Pi^2=\Pi,\quad\Sigma^2=I,\quad\Sigma=2\Pi-I\)</p>`],
+["u5","Producto interno",r`<p>\(\langle u,v\rangle=u^TGv\)</p><p>\(P_S(v)=\sum\frac{\langle v,u_i\rangle}{\langle u_i,u_i\rangle}u_i\) (base ortogonal)</p><p>\(\operatorname{d}(v,S)=\|v-P_S(v)\|\)</p><p>\(A=QR,\quad R=Q^TA\)</p>`],
+["u6","Cuadrados mínimos",r`<p>\(A^TA\hat x=A^Tb\)</p><p>\(P=A(A^TA)^{-1}A^T\)</p><p>Recta: \(nb+m\sum x=\sum y\)</p><p>\(b\sum x+m\sum x^2=\sum xy\)</p>`],
+["u7","Autovalores",r`<p>\(2\times2:\ \lambda^2-(\operatorname{tr}A)\lambda+\det A=0\)</p><p>\(m_g(\lambda)=n-\operatorname{rg}(A-\lambda I)\)</p><p>Diagonalizable \(\iff m_g=m_a\)</p><p>\(\det q(A)=\prod q(\lambda_i)\)</p><p>\(A^k=PD^kP^{-1},\quad p_A(A)=0\)</p>`],
+["u8","Simétricas y ortogonales",r`<p>\(A=QDQ^T=\sum\lambda_iP_{S_i}\)</p><p>\(P_{\operatorname{gen}\{u\}}=\frac{uu^T}{u^Tu}\)</p><p>Rotación en \(\mathbb R^3\): \(\cos\theta=\frac{\operatorname{tr}Q-1}2\)</p><p>Reflexión: \(I-2nn^T\)</p>`],
+["u9","Formas cuadráticas",r`<p>\(Q(x)=x^TAx\), \(A=A^T\)</p><p>\(\lambda_{\min}\|x\|^2\le Q(x)\le\lambda_{\max}\|x\|^2\)</p><p>Semiejes de \(Q=c\): \(\sqrt{c/\lambda_i}\)</p>`],
+["u10","Valores singulares",r`<p>\(A=U\Sigma V^T,\quad\sigma_i=\sqrt{\lambda_i(A^TA)}\)</p><p>\(u_i=\frac1{\sigma_i}Av_i\)</p><p>\(A^+=V_r\Sigma_r^{-1}U_r^T\)</p><p>\(\hat x=A^+b\) (norma mínima)</p><p>\(\max_{\|x\|=1}\|Ax\|=\sigma_1\)</p>`],
+["u11","Ecuaciones diferenciales",r`<p>\(r^2+ar+b=0\)</p><p>\(y=y_h+y_p\)</p><p>\(X=\sum C_ie^{\lambda_it}v_i\)</p>`]
+];
+
+/* ---------- tarjetas ---------- */
+const FC=[
+["u1",r`Tres condiciones para que \(S\) sea subespacio`,r`Contiene al \(0\), es cerrado para la suma y es cerrado para el producto por escalares.`],
+["u1",r`¿Qué va en las columnas de \(M_B^C\)?`,r`Los vectores de \(B\) escritos en coordenadas de \(C\).`],
+["u1",r`Dimensión de \(\mathbb R_3[x]\) y de las simétricas de \(2\times2\)`,r`4 y 3.`],
+["u1",r`¿Cuándo \(n\) vectores forman base de un espacio de dimensión \(n\)?`,r`Alcanza con que sean linealmente independientes (o con que generen).`],
+["u2",r`Fórmula de la dimensión de la suma`,r`\(\dim(S_1+S_2)=\dim S_1+\dim S_2-\dim(S_1\cap S_2)\).`],
+["u2",r`¿Cómo calculo \(S_1\cap S_2\) si uno está por generadores y el otro por ecuaciones?`,r`Escribo el vector genérico con los generadores y le pido que cumpla las ecuaciones del otro.`],
+["u2",r`¿Cuándo una suma es directa?`,r`Cuando \(S_1\cap S_2=\{0\}\). Entonces la descomposición de cada vector es única.`],
+["u2",r`¿De dónde saco una base de \(\operatorname{Col}(A)\)?`,r`De las columnas <b>originales</b> de \(A\) que tienen pivote, no de las de la forma escalonada.`],
+["u2",r`¿Cuándo \(Ax=b\) tiene solución?`,r`Si y sólo si \(b\in\operatorname{Col}(A)\).`],
+["u3",r`Teorema de la dimensión`,r`\(\dim V=\dim\operatorname{Nu}(T)+\dim\operatorname{Im}(T)\).`],
+["u3",r`Estructura del conjunto de soluciones de \(T(v)=w\)`,r`Vacío si \(w\notin\operatorname{Im}T\). Si no, \(v_p+\operatorname{Nu}(T)\).`],
+["u3",r`¿Cómo pruebo que \(T\) es inyectiva?`,r`Muestro que \(\operatorname{Nu}(T)=\{0\}\).`],
+["u3",r`Resolviste \([T]_B^C\,x=[w]^C\). ¿Qué falta?`,r`Pasar \(x\) de coordenadas en \(B\) a vectores del espacio original: polinomios, matrices, etc.`],
+["u4",r`Proyección y simetría de \(v=s_1+s_2\)`,r`\(\Pi(v)=s_1\) y \(\Sigma(v)=s_1-s_2\).`],
+["u4",r`Relación entre \(\Sigma\) y \(\Pi\)`,r`\(\Sigma=2\Pi-I\).`],
+["u4",r`¿Cómo reconozco la matriz de una proyección? ¿Y la de una simetría?`,r`\(\Pi^2=\Pi\) y \(\Sigma^2=I\).`],
+["u4",r`Simetría respecto de \(n\cdot x=0\) en la dirección de \(d\)`,r`\(\Sigma(v)=v-2\frac{n\cdot v}{n\cdot d}d\).`],
+["u5",r`¿Cuándo \(u^TGv\) es un producto interno en \(\mathbb R^n\)?`,r`Cuando \(G\) es simétrica y definida positiva.`],
+["u5",r`¿Qué dos condiciones caracterizan a \(P_S(v)\)?`,r`\(P_S(v)\in S\) y \(v-P_S(v)\perp S\).`],
+["u5",r`¿Qué base necesito para usar la fórmula de la proyección con cocientes?`,r`Una base <b>ortogonal</b> de \(S\), para el producto interno del enunciado.`],
+["u5",r`Distancia a \(S\) usando \(S^\perp\)`,r`\(\operatorname{d}(v,S)=\|P_{S^\perp}(v)\|\).`],
+["u6",r`Ecuaciones normales`,r`\(A^TA\hat x=A^Tb\).`],
+["u6",r`¿Cuándo la solución por cuadrados mínimos es única?`,r`Cuando las columnas de \(A\) son linealmente independientes.`],
+["u6",r`Verificación rápida al ajustar una recta`,r`Los errores \(y_i-\hat y_i\) suman 0.`],
+["u6",r`Para ajustar \(y=a+bx+cx^2\), ¿cómo es cada fila de \(A\)?`,r`\((1,\ x_i,\ x_i^2)\).`],
+["u7",r`Traza y determinante según los autovalores`,r`La traza es la suma y el determinante es el producto, con multiplicidad.`],
+["u7",r`Condición para ser diagonalizable`,r`\(m_g(\lambda)=m_a(\lambda)\) para cada autovalor, con todas las raíces en el cuerpo.`],
+["u7",r`¿Cómo calculo \(m_g(\lambda)\) sin buscar autovectores?`,r`\(n-\operatorname{rg}(A-\lambda I)\).`],
+["u7",r`Autovalores de \(A^2+6A\)`,r`\(\lambda^2+6\lambda\), con los mismos autovectores.`],
+["u7",r`¿Qué dice Cayley-Hamilton y para qué se usa?`,r`\(p_A(A)=0\). Sirve para escribir \(A^{-1}\) y las potencias como polinomios en \(A\).`],
+["u8",r`Tres conclusiones del teorema espectral`,r`Autovalores reales, autoespacios ortogonales entre sí y \(A=QDQ^T\) con \(Q\) ortogonal.`],
+["u8",r`Armar \(A\) simétrica con dos autovalores`,r`\(A=\lambda_1P+\lambda_2(I-P)\), con \(P\) la proyección ortogonal sobre \(S_{\lambda_1}\).`],
+["u8",r`Eje y ángulo de una rotación en \(\mathbb R^3\)`,r`Eje \(\operatorname{Nul}(Q-I)\); \(\cos\theta=\frac{\operatorname{tr}Q-1}2\).`],
+["u9",r`¿Dónde va el coeficiente de \(xy\) en la matriz?`,r`La mitad en cada lugar simétrico.`],
+["u9",r`Máximo de \(x^TAx\) con \(\|x\|=1\)`,r`\(\lambda_{\max}\), en los autovectores unitarios de \(S_{\lambda_{\max}}\).`],
+["u9",r`En la elipse \(x^TAx=c\), ¿qué autovalor da el semieje más largo?`,r`El menor: el semieje es \(\sqrt{c/\lambda}\).`],
+["u10",r`¿Qué son los valores singulares?`,r`Las raíces cuadradas de los autovalores de \(A^TA\).`],
+["u10",r`¿Cómo saco \(u_i\) una vez que tengo \(v_i\)?`,r`\(u_i=\frac1{\sigma_i}Av_i\).`],
+["u10",r`¿Qué es \(A^+b\)?`,r`La solución por cuadrados mínimos de \(Ax=b\) que tiene norma mínima.`],
+["u10",r`Atajo para \(A^+\) si las filas son independientes`,r`\(A^+=A^T(AA^T)^{-1}\).`],
+["u10",r`¿Qué son \(AA^+\) y \(A^+A\)?`,r`Las proyecciones ortogonales sobre \(\operatorname{Col}(A)\) y \(\operatorname{Fil}(A)\).`],
+["u11",r`¿Cómo resuelvo \(X'=AX\) con \(A\) diagonalizable?`,r`\(X=\sum C_ie^{\lambda_it}v_i\).`]
+];
+
+/* ---------- quiz ---------- */
+const QZ=[
+["u1",r`¿Cuál es un subespacio de \(\mathbb R^3\)?`,[r`\(\{x+y=1\}\)`,r`\(\{x+y=0\}\)`,r`\(\{xy=0\}\)`,r`\(\{x\ge0\}\)`],1,r`Los otros fallan: el primero no contiene al 0, el segundo no es cerrado para la suma y el último no lo es para escalares negativos.`],
+["u1",r`\(B=\{(1,1),(1,-1)\}\). Las coordenadas de \((5,1)\) en \(B\) son…`,["(3, 2)","(2, 3)","(6, 4)","(5, 1)"],0,r`\(a+b=5\), \(a-b=1\).`],
+["u1",r`La matriz con los vectores de \(B\) en columnas es…`,[r`\(M_B^E\)`,r`\(M_E^B\)`,"Su propia inversa","La de Gram"],0,r`Aplicada a \((1,0,\dots)^T\) da \(v_1\) en la canónica.`],
+["u2",r`En \(\mathbb R^4\), \(\dim S_1=\dim S_2=3\) y \(S_1\ne S_2\). \(\dim(S_1\cap S_2)=\)`,["1","2","3","0"],1,r`La suma es más grande que \(S_1\), así que es \(\mathbb R^4\): \(3+3-4=2\).`],
+["u2",r`\(A\in\mathbb R^{3\times5}\) con rango 2. \(\dim\operatorname{Nul}(A)=\)`,["1","2","3","5"],2,r`\(n-r=5-2\).`],
+["u2",r`\(S_1\) es un plano de \(\mathbb R^3\). ¿Cuántas rectas \(U\) cumplen \(S_1\oplus U=\mathbb R^3\)?`,["Una, la normal","Dos","Infinitas","Ninguna"],2,r`Cualquier recta por el origen que no esté contenida en el plano. La normal es sólo el complemento <b>ortogonal</b>.`],
+["u3",r`\(T:\mathbb R_2[x]\to\mathbb R^4\) lineal. Seguro que…`,["No es suryectiva","No es inyectiva","Es inyectiva","Es cero"],0,r`La imagen tiene dimensión 3 como máximo.`],
+["u3",r`\(T(p)=p'\) en \(\mathbb R_2[x]\). El núcleo es…`,[r`\(\{0\}\)`,"Las constantes","Los polinomios de grado 1",r`\(\operatorname{gen}\{x^2\}\)`],1,r`La derivada es 0 sólo para las constantes.`],
+["u3",r`Si \(T(v_p)=w\) y \(\operatorname{Nu}(T)=\operatorname{gen}\{u\}\), las soluciones de \(T(v)=w\) son…`,[r`\(v_p\) solamente`,r`\(\lambda v_p+u\)`,r`\(v_p+\lambda u\)`,r`\(\operatorname{gen}\{v_p,u\}\)`],2,r`Particular más núcleo. No es un subespacio salvo que \(w=0\).`],
+["u4",r`\(\Pi\) es una proyección. \((I-\Pi)^2=\)`,[r`\(I\)`,r`\(I-\Pi\)`,r`\(\Pi\)`,"0"],1,r`\(I-2\Pi+\Pi^2=I-\Pi\): también es una proyección, sobre \(S_2\).`],
+["u4",r`Simetría respecto de \(z=0\) en la dirección \((1,0,1)\). Imagen de \((0,0,1)\)`,["(0, 0, −1)","(−2, 0, −1)","(−1, 0, 0)","(2, 0, 1)"],1,r`\(v-2z\,d=(0,0,1)-2(1,0,1)\).`],
+["u4",r`Una simetría \(\Sigma\) (distinta de \(\pm I\)) tiene autovalores…`,["0 y 1","1 y −1","Sólo 1","Sólo −1"],1,r`Deja fijo \(S_1\) y cambia el signo en \(S_2\).`],
+["u5",r`\(\langle u,v\rangle=u^T${m("1 2;2 k")}v\) es producto interno si…`,[r`\(k\gt0\)`,r`\(k\gt2\)`,r`\(k\gt4\)`,"Siempre"],2,r`Hace falta \(\det=k-4\gt0\).`],
+["u5",r`Distancia canónica de \((1,2,3)\) al plano \(x+2y+2z=0\)`,["11",r`\(\frac{11}3\)`,r`\(\frac{11}9\)`,"3"],1,r`\(|1+4+6|/\sqrt{1+4+4}=11/3\).`],
+["u5",r`Con \(\langle p,q\rangle=\int_{-1}^1pq\), los polinomios \(1\) y \(x\)…`,["Son ortogonales","Son ortonormales","Forman un ángulo de 45°","No se pueden comparar"],0,r`\(\int_{-1}^1x\,dx=0\), pero \(\|1\|=\sqrt2\).`],
+["u6",r`El error \(b-A\hat x\) pertenece a…`,[r`\(\operatorname{Col}(A)\)`,r`\(\operatorname{Nul}(A)\)`,r`\(\operatorname{Nul}(A^T)\)`,r`\(\operatorname{Fil}(A)\)`],2,r`Es ortogonal a las columnas de \(A\).`],
+["u6",r`El mejor ajuste de \(y=c\) (constante) a los datos \(y_1,\dots,y_n\) es…`,["El promedio","La mediana","El máximo","0"],0,r`\(A\) es una columna de unos: \(n\,c=\sum y_i\).`],
+["u6",r`Si las columnas de \(A\) son dependientes, el problema de cuadrados mínimos…`,["No tiene solución","Tiene infinitas soluciones","Tiene solución única","Tiene error 0"],1,r`Las normales siempre son compatibles, y se puede sumar cualquier vector de \(\operatorname{Nul}(A)\).`],
+["u7",r`\(A\in\mathbb R^{2\times2}\), \(\operatorname{tr}A=5\), \(\det A=6\). Los autovalores son…`,["1 y 5","2 y 3","−2 y −3","1 y 6"],1,r`\(\lambda^2-5\lambda+6=0\).`],
+["u7",r`\(${m("3 1;0 3")}\) es diagonalizable…`,["Sí","No","Sólo en ℂ","Depende de la base"],1,r`\(m_a(3)=2\) y \(m_g(3)=1\).`],
+["u7",r`Autovalores de \(A\): 1 y 2. \(\det(A^2+A)=\)`,["6","12","8","4"],1,r`\((1+1)(4+2)=12\).`],
+["u7",r`Autovalores de \(A\): \(1\) y \(\frac12\), con autovectores \(v_1,v_2\). \(\lim A^k(v_1+v_2)=\)`,[r`\(0\)`,r`\(v_1\)`,r`\(v_1+v_2\)`,"No existe"],1,r`\((\frac12)^kv_2\to0\).`],
+["u8",r`\(A\) simétrica, \(A(1,1)^T=(3,3)^T\) y \(\operatorname{tr}A=2\). El otro autovalor y su autovector son…`,["−1 y (1, −1)","1 y (1, −1)","−1 y (1, 0)","5 y (1, 1)"],0,r`\(3+\lambda=2\), y el autoespacio es el ortogonal.`],
+["u8",r`Una matriz real simétrica puede…`,["No ser diagonalizable","Tener autovalores complejos no reales","Tener autovalores repetidos","No tener autovectores"],2,r`Siempre se diagonaliza y con autovalores reales, pero pueden repetirse.`],
+["u8",r`\(Q\) es una rotación de \(\mathbb R^3\) con traza 1. El ángulo es…`,["0°","60°","90°","120°"],2,r`\(\cos\theta=(1-1)/2=0\).`],
+["u9",r`La matriz de \(x^2+6xy+y^2\) es…`,[r`\(${m("1 6;6 1")}\)`,r`\(${m("1 3;3 1")}\)`,r`\(${m("1 6;0 1")}\)`,r`\(${m("2 3;3 2")}\)`],1,r`El 6 se reparte en mitades.`],
+["u9",r`\(x^2+6xy+y^2\) es…`,["Definida positiva","Definida negativa","Indefinida","Semidefinida positiva"],2,r`\(\det=1-9\lt0\): autovalores 4 y \(-2\).`],
+["u9",r`Máximo de \(3x^2+y^2\) con \(x^2+y^2=4\)`,["3","4","12","16"],2,r`\(\lambda_{\max}R^2=3\cdot4\).`],
+["u10",r`Los valores singulares de \(${m("0 2;0 0")}\) son…`,["0 y 0","2 y 0","4 y 0","2 y 2"],1,r`Los autovalores son 0, pero \(A^TA=\operatorname{diag}(0,4)\). No confundas autovalores con valores singulares.`],
+["u10",r`Si \(A\) es simétrica con autovalores 3 y \(-5\), sus valores singulares son…`,["3 y −5","5 y 3","9 y 25","No tiene"],1,r`En las simétricas son los módulos de los autovalores, de mayor a menor.`],
+["u10",r`\(A=(1\ \ 2)\). \(A^+=\)`,[r`\(\frac15${m("1;2")}\)`,r`\(${m("1;1/2")}\)`,r`\(\frac13${m("1;2")}\)`,"No existe"],0,r`Rango 1: \(A^T/\sigma_1^2\), con \(\sigma_1^2=1+4\). La seudoinversa existe siempre.`],
+["u10",r`\(\max_{\|x\|=1}\|Ax\|\) es…`,["El mayor autovalor de A",r`\(\sigma_1\)`,r`\(\sigma_1^2\)`,"La traza"],1,r`Es el semieje mayor de la elipse.`],
+["u11",r`Forma de \(y_p\) para \(y''-3y'+2y=e^{x}\)`,[r`\(Ae^x\)`,r`\(Axe^x\)`,r`\(Ax^2e^x\)`,r`\(Ae^{3x}\)`],1,r`\(e^x\) ya es solución de la homogénea (\(r=1\)), entonces se multiplica por \(x\).`]
+];
+/* ---------- simulacros: enunciados propios con la estructura de los parciales encontrados ---------- */
+const S=[
+{id:"p1a",t:"1.er parcial · Simulacro A",c:"#2a6fdb",e:[
+["u2",r`En \(\mathbb R^4\) sean \(S_1=\operatorname{gen}\{(1,0,1,0),(0,1,0,1)\}\) y \(S_2=\operatorname{gen}\{(1,1,0,0),(0,0,1,1)\}\). Hallar una base de \(S_1\cap S_2\) y un subespacio \(U\) tal que \(U\oplus S_1=U\oplus S_2=\mathbb R^4\). ¿Es único?`,
+[r`<b>Intersección.</b> Un vector de \(S_1\) es \((a,b,a,b)\) y uno de \(S_2\) es \((c,c,d,d)\). Igualando, \(a=b=c=d\).`,
+r`<b>Dimensión de \(U\).</b> \(\dim U=4-2=2\), con \(U\cap S_1=U\cap S_2=\{0\}\).`,
+r`<b>Candidato.</b> \(U=\operatorname{gen}\{e_1,e_4\}\). Con \(S_1\): \((1,0,1,0)-e_1=e_3\) y \((0,1,0,1)-e_4=e_2\), entonces la suma es \(\mathbb R^4\). Con \(S_2\): \((1,1,0,0)-e_1=e_2\) y \((0,0,1,1)-e_4=e_3\), lo mismo.`,
+r`<b>Unicidad.</b> \(U'=\operatorname{gen}\{e_2,e_3\}\) también cumple, por la misma cuenta, y es distinto.`],
+r`\(S_1\cap S_2=\operatorname{gen}\{(1,1,1,1)\}\). \(U=\operatorname{gen}\{(1,0,0,0),(0,0,0,1)\}\) sirve y no es único.`],
+["u3",r`Sea \(T:\mathbb R_2[x]\to\mathbb R^3\) con \([T]_B^E=${m("1 0 1;0 1 1;1 1 2")}\), donde \(B=\{1,\ 1+x,\ 1+x+x^2\}\) y \(E\) es la canónica. Hallar todos los \(p\) tales que \(T(p)=(2,3,5)\).`,
+[r`<b>Sistema en coordenadas.</b> \(x_1+x_3=2\), \(x_2+x_3=3\). La tercera fila es la suma de las otras dos y \(2+3=5\): es compatible.`,
+r`<b>Solución.</b> \([p]^B=(2,3,0)+\lambda(1,1,-1)\).`,
+r`<b>Traducir.</b> Particular: \(2\cdot1+3(1+x)=5+3x\). Núcleo: \(1+(1+x)-(1+x+x^2)=1-x^2\).`],
+r`\(\{\,5+3x+\lambda(1-x^2):\ \lambda\in\mathbb R\,\}\)`],
+["u4",r`Sea \(\Sigma\) la simetría de \(\mathbb R^3\) respecto del plano \(x+y+z=0\) en la dirección de la recta generada por \((1,0,1)\). Hallar la imagen por \(\Sigma\) del subespacio \(W=\{y=z\}\).`,
+[r`<b>Fórmula.</b> \(n=(1,1,1)\), \(d=(1,0,1)\), \(n\cdot d=2\). \(\Sigma(v)=v-(x+y+z)(1,0,1)=(-y-z,\ y,\ -x-y)\).`,
+r`<b>Control.</b> \(\Sigma(1,0,1)=(-1,0,-1)\). Bien.`,
+r`<b>Generadores de \(W\).</b> \((1,0,0)\mapsto(0,0,-1)\) y \((0,1,1)\mapsto(-2,1,-1)\).`,
+r`<b>Ecuación.</b> \(\operatorname{gen}\{(0,0,1),(-2,1,0)\}\) son los vectores con \(x+2y=0\).`],
+r`\(\Sigma(W)=\{x+2y=0\}\)`],
+["u5",r`En \(\mathbb R^3\) con \(\langle u,v\rangle=u^T${m("2 1 0;1 2 0;0 0 1")}v\), hallar la distancia de \(v=(3,1,2)\) a \(S=\operatorname{gen}\{(1,-1,0),(0,0,1)\}\) y el punto de \(S\) más cercano.`,
+[r`<b>¿La base es ortogonal?</b> \(\langle(1,-1,0),(0,0,1)\rangle=0\). Sí, con este producto.`,
+r`<b>Normas.</b> \(\|(1,-1,0)\|^2=2-2+2=2\) y \(\|(0,0,1)\|^2=1\).`,
+r`<b>Productos.</b> \(Gv=(7,5,2)\): \(\langle v,u_1\rangle=7-5=2\) y \(\langle v,u_2\rangle=2\).`,
+r`<b>Proyección.</b> \(\frac22(1,-1,0)+\frac21(0,0,1)=(1,-1,2)\).`,
+r`<b>Distancia.</b> \(v-P=(2,2,0)\). Su norma al cuadrado es \(2\cdot4+2\cdot4+2\cdot4=24\).`],
+r`Punto \((1,-1,2)\), distancia \(2\sqrt6\)`],
+["u6",r`Ajustar por cuadrados mínimos una recta \(y=mx+b\) a los datos \((0,1),(1,2),(2,2),(3,4)\) y calcular la suma de los errores al cuadrado.`,
+[r`<b>Sumas.</b> \(n=4\), \(\sum x=6\), \(\sum x^2=14\), \(\sum y=9\), \(\sum xy=18\).`,
+r`<b>Normales.</b> \(4b+6m=9\) y \(6b+14m=18\).`,
+r`<b>Solución.</b> \(m=\frac{4\cdot18-6\cdot9}{4\cdot14-36}=\frac{18}{20}=0{,}9\) y \(b=\frac{9-5{,}4}4=0{,}9\).`,
+r`<b>Errores.</b> \(0{,}1;\ 0{,}2;\ -0{,}7;\ 0{,}4\). Suman 0. Al cuadrado: \(0{,}01+0{,}04+0{,}49+0{,}16\).`],
+r`\(y=0{,}9x+0{,}9\), con suma de cuadrados \(0{,}7\)`]
+]},
+{id:"p1b",t:"1.er parcial · Simulacro B",c:"#2a6fdb",e:[
+["u2",r`En \(\mathbb R^4\), \(S_1=\{x_1+x_2+x_3+x_4=0,\ x_1-x_2=0\}\) y \(S_2=\operatorname{gen}\{(1,1,1,1),(1,1,-1,-1)\}\). Hallar los \(k\) para los que \((k,2,1,0)\in S_1+S_2\), y un subespacio \(U\) tal que \((S_1\cap S_2)\oplus U=S_1+S_2\). ¿Es único?`,
+[r`<b>Bases.</b> En \(S_1\), \(x_1=x_2=t\) y \(x_3+x_4=-2t\): \(S_1=\operatorname{gen}\{(1,1,-2,0),(0,0,1,-1)\}\).`,
+r`<b>Intersección.</b> Un vector de \(S_2\) es \((s,s,t,t)\). Para estar en \(S_1\): \(2s+2t=0\). Queda \(\operatorname{gen}\{(1,1,-1,-1)\}\).`,
+r`<b>Suma.</b> Dimensión \(2+2-1=3\). Todos los generadores cumplen \(x_1=x_2\), que ya es de dimensión 3: \(S_1+S_2=\{x_1=x_2\}\). Entonces \(k=2\).`,
+r`<b>\(U\).</b> Completo la base de la intersección hasta una de la suma: \(U=\operatorname{gen}\{(0,0,1,-1),(1,1,1,1)\}\). Los tres vectores son independientes.`,
+r`<b>Unicidad.</b> \(U'=\operatorname{gen}\{(0,0,1,0),(0,0,0,1)\}\) también cumple y es distinto.`],
+r`\(k=2\). \(U=\operatorname{gen}\{(0,0,1,-1),(1,1,1,1)\}\) sirve y no es único.`],
+["u3",r`Sea \(V\) el espacio de matrices simétricas de \(2\times2\) y \(T:V\to\mathbb R^3\), \(T${m("a b;b c")}=(a+b,\ b+c,\ a-c)\). Hallar bases del núcleo y de la imagen, y todas las \(A\in V\) con \(T(A)=(3,1,2)\).`,
+[r`<b>Núcleo.</b> \(b=-a\), \(c=a\): \(\operatorname{gen}\left\{${m("1 -1;-1 1")}\right\}\), dimensión 1.`,
+r`<b>Imagen.</b> Dimensión \(3-1=2\). Todas las imágenes cumplen \(x-y=z\). Base: \((1,0,1),(0,1,-1)\).`,
+r`<b>Compatibilidad.</b> \(3-1=2\): \((3,1,2)\) está en la imagen.`,
+r`<b>Particular.</b> Con \(b=0\): \(a=3\), \(c=1\).`],
+r`\(\left\{${m("3 0;0 1")}+\lambda${m("1 -1;-1 1")}:\ \lambda\in\mathbb R\right\}\)`],
+["u4",r`Sea \(\Pi\) la proyección de \(\mathbb R^3\) sobre \(S_1=\operatorname{gen}\{(1,1,0),(0,1,1)\}\) en la dirección de \(S_2=\operatorname{gen}\{(1,0,0)\}\). Hallar su matriz en la base canónica y todos los \(v\) con \(\Pi(v)=(1,2,1)\).`,
+[r`<b>Ecuación de \(S_1\).</b> La normal es \((1,1,0)\times(0,1,1)=(1,-1,1)\): \(x-y+z=0\).`,
+r`<b>Fórmula.</b> \(n\cdot d=1\): \(\Pi(v)=v-(x-y+z)(1,0,0)=(y-z,\ y,\ z)\).`,
+r`<b>Preimagen.</b> \((1,2,1)\) cumple \(1-2+1=0\), así que está en \(S_1\) y es su propia imagen. Sumo el núcleo, que es \(S_2\).`],
+r`\([\Pi]=${m("0 1 -1;0 1 0;0 0 1")}\) y \(v=(\lambda,2,1)\), con \(\lambda\in\mathbb R\)`],
+["u5",r`En \(\mathbb R_2[x]\) con \(\langle p,q\rangle=\int_{-1}^1p(x)q(x)\,dx\), hallar el polinomio de grado menor o igual que 1 más cercano a \(x^2\) y la distancia.`,
+[r`<b>Base ortogonal de \(\mathbb R_1[x]\).</b> \(\langle1,x\rangle=\int_{-1}^1x\,dx=0\): \(\{1,x\}\) ya es ortogonal.`,
+r`<b>Productos.</b> \(\langle x^2,1\rangle=\frac23\), \(\langle1,1\rangle=2\), \(\langle x^2,x\rangle=0\).`,
+r`<b>Proyección.</b> \(\frac{2/3}2\cdot1+0\cdot x=\frac13\).`,
+r`<b>Distancia.</b> \(\int_{-1}^1(x^2-\frac13)^2dx=\frac25-\frac49+\frac29=\frac8{45}\).`],
+r`Polinomio \(\frac13\), distancia \(\sqrt{\frac8{45}}=\frac{2\sqrt{10}}{15}\)`],
+["u6",r`Sean \(A=${m("1 0;1 1;0 1")}\) y \(b=(1,1,3)^T\). Hallar la solución por cuadrados mínimos de \(Ax=b\), el error y la matriz de la proyección ortogonal sobre \(\operatorname{Col}(A)\).`,
+[r`<b>Normales.</b> \(A^TA=${m("2 1;1 2")}\) y \(A^Tb=(2,4)^T\).`,
+r`<b>Solución.</b> \(\hat x=(0,2)\), \(A\hat x=(0,2,2)\).`,
+r`<b>Error.</b> \(b-A\hat x=(1,-1,1)\), ortogonal a las dos columnas. Norma \(\sqrt3\).`,
+r`<b>Matriz.</b> \(\operatorname{Col}(A)^\perp=\operatorname{gen}\{n\}\) con \(n=(1,-1,1)\). \(P=I-\frac13nn^T\).`],
+r`\(\hat x=(0,2)\), error \(\sqrt3\), \(P=\frac13${m("2 1 -1;1 2 1;-1 1 2")}\)`]
+]},
+{id:"p2a",t:"2.º parcial · Simulacro A",c:"#b4541f",e:[
+["u7",r`Hallar todos los \(a\in\mathbb R\) para los que \(A=${m("a 0 0;0 1 0;1 2 3")}\) es diagonalizable.`,
+[r`<b>Autovalores.</b> Es triangular: \(a,1,3\).`,
+r`<b>\(a\ne1\) y \(a\ne3\).</b> Tres autovalores distintos: diagonalizable.`,
+r`<b>\(a=1\).</b> \(A-I=${m("0 0 0;0 0 0;1 2 2")}\) tiene rango 1. \(m_g(1)=2=m_a(1)\): diagonalizable.`,
+r`<b>\(a=3\).</b> \(A-3I=${m("0 0 0;0 -2 0;1 2 0")}\) tiene rango 2. \(m_g(3)=1\lt2=m_a(3)\): no lo es.`],
+r`\(a\ne3\)`],
+["u7",r`Sea \(A\in\mathbb R^{2\times2}\) con \(\operatorname{tr}A=1\) y \(\det(A+3I)=6\). Hallar los autovalores de \(A\), \(\det(A^3)\) y \(\operatorname{tr}(A^2)\). Decidir si \(A\) es diagonalizable y escribir \(A^{-1}\) como polinomio en \(A\).`,
+[r`<b>Determinante.</b> \((\lambda_1+3)(\lambda_2+3)=\det A+3\operatorname{tr}A+9=6\), entonces \(\det A=-6\).`,
+r`<b>Autovalores.</b> \(\lambda^2-\lambda-6=0\): 3 y \(-2\). Son distintos, así que es diagonalizable.`,
+r`<b>Potencias.</b> \(\det(A^3)=(-6)^3=-216\) y \(\operatorname{tr}(A^2)=9+4=13\).`,
+r`<b>Inversa.</b> Por Cayley-Hamilton, \(A^2-A=6I\), o sea \(A(A-I)=6I\).`],
+r`Autovalores 3 y \(-2\); \(-216\); \(13\); sí; \(A^{-1}=\frac16(A-I)\)`],
+["u8",r`Hallar la matriz simétrica \(A\in\mathbb R^{3\times3}\) con autovalores 4 y 1, \(\operatorname{tr}A=6\) y \(A(1,1,1)^T=(4,4,4)^T\). ¿Es única? Hallar el máximo de \(x^TAx\) con \(\|x\|=1\) y dónde se alcanza.`,
+[r`<b>Multiplicidades.</b> Con traza 6: \(4+1+1\). Entonces \(S_4=\operatorname{gen}\{(1,1,1)\}\).`,
+r`<b>El otro autoespacio.</b> Por ser simétrica, \(S_1=S_4^\perp=\{x+y+z=0\}\). Queda todo determinado: es única.`,
+r`<b>Armado.</b> \(P=\frac13${m("1 1 1;1 1 1;1 1 1")}\) y \(A=4P+1(I-P)=I+3P\).`,
+r`<b>Máximo.</b> Es \(\lambda_{\max}=4\), en los autovectores unitarios de \(S_4\).`],
+r`\(A=${m("2 1 1;1 2 1;1 1 2")}\), única. Máximo 4, en \(\pm\frac1{\sqrt3}(1,1,1)\)`],
+["u10",r`Sea \(A=${m("1 0 1;0 1 0")}\). Hallar una descomposición en valores singulares, la seudoinversa \(A^+\) y la solución de norma mínima de \(Ax=(2,3)^T\).`,
+[r`<b>Conviene \(AA^T\).</b> \(AA^T=${m("2 0;0 1")}\): \(\sigma_1=\sqrt2\), \(\sigma_2=1\), \(u_1=e_1\), \(u_2=e_2\).`,
+r`<b>\(V\).</b> \(v_i=\frac1{\sigma_i}A^Tu_i\): \(v_1=\frac1{\sqrt2}(1,0,1)\), \(v_2=(0,1,0)\). Completo con \(\operatorname{Nul}(A)\): \(v_3=\frac1{\sqrt2}(1,0,-1)\).`,
+r`<b>Seudoinversa.</b> Las filas son independientes: \(A^+=A^T(AA^T)^{-1}\).`,
+r`<b>Norma mínima.</b> \(A^+(2,3)^T=(1,3,1)\). Control: \(A(1,3,1)^T=(2,3)^T\).`],
+r`\(U=I\), \(\Sigma=${m("\\sqrt2 0 0;0 1 0")}\), \(V=(v_1\,v_2\,v_3)\); \(A^+=${m("1/2 0;0 1;1/2 0")}\); \(x=(1,3,1)\)`],
+["u6",r`Ajustar por cuadrados mínimos una parábola \(y=a+bx+cx^2\) a los datos \((-1,2),(0,0),(1,1),(2,3)\).`,
+[r`<b>Matriz.</b> Filas \((1,x_i,x_i^2)\): \(A=${m("1 -1 1;1 0 0;1 1 1;1 2 4")}\).`,
+r`<b>Normales.</b> \(4a+2b+6c=6\), \(2a+6b+8c=5\), \(6a+8b+18c=15\).`,
+r`<b>Resolver.</b> Eliminando \(a\): \(5b+5c=2\) y \(5b+9c=6\). Da \(c=1\), \(b=-0{,}6\), \(a=0{,}3\).`,
+r`<b>Control.</b> Errores: \(0{,}1;\ -0{,}3;\ 0{,}3;\ -0{,}1\). Suman 0.`],
+r`\(y=0{,}3-0{,}6x+x^2\)`]
+]},
+{id:"p2b",t:"2.º parcial · Simulacro B",c:"#b4541f",e:[
+["u7",r`Sea \(A=${m("0{,}8 0{,}3;0{,}2 0{,}7")}\). Diagonalizarla, hallar \(A^k\) y calcular \(\lim_{k\to\infty}A^k(100,0)^T\).`,
+[r`<b>Autovalores.</b> Traza \(1{,}5\), determinante \(0{,}5\): \(1\) y \(\frac12\).`,
+r`<b>Autovectores.</b> \(S_1=\operatorname{gen}\{(3,2)\}\) y \(S_{1/2}=\operatorname{gen}\{(1,-1)\}\).`,
+r`<b>Potencias.</b> \(A^k=PD^kP^{-1}\) con \(P=${m("3 1;2 -1")}\) y \(D=\operatorname{diag}(1,\frac12)\).`,
+r`<b>Límite.</b> \((100,0)=20(3,2)+40(1,-1)\). La segunda parte se multiplica por \((\frac12)^k\) y se va a 0.`],
+r`\(A^k=\frac15${m("3+2t 3-3t;2-2t 2+3t")}\) con \(t=(\frac12)^k\). Límite: \((60,40)\)`],
+["u7",r`\(A\in\mathbb R^{3\times3}\) tiene autovalores \(1,-1\) y \(2\). Hallar \(\det(A^2+I)\) y \(\operatorname{rg}(A-2I)\). Probar que \(A^3=2A^2+A-2I\) y escribir \(A^{-1}\) como polinomio en \(A\).`,
+[r`<b>Determinante.</b> Autovalores de \(A^2+I\): \(2,2,5\). El producto es 20.`,
+r`<b>Rango.</b> 2 es autovalor simple, así que \(m_g(2)=1\) y el rango es \(3-1=2\).`,
+r`<b>Cayley-Hamilton.</b> \((\lambda-1)(\lambda+1)(\lambda-2)=\lambda^3-2\lambda^2-\lambda+2\). Entonces \(A^3-2A^2-A+2I=0\).`,
+r`<b>Inversa.</b> \(A(-A^2+2A+I)=2I\).`],
+r`\(20\); \(2\); \(A^{-1}=\frac12(-A^2+2A+I)\)`],
+["u8",r`Probar que \(Q=${m("0 0 1;1 0 0;0 1 0")}\) es una rotación de \(\mathbb R^3\), y hallar el eje y el ángulo (sin orientación).`,
+[r`<b>Ortogonal.</b> Las columnas son \(e_2,e_3,e_1\), ortonormales: \(Q^TQ=I\).`,
+r`<b>Determinante.</b> \(\det Q=1\): es una rotación.`,
+r`<b>Eje.</b> \(Qx=x\) da \(x_1=x_2=x_3\).`,
+r`<b>Ángulo.</b> \(\cos\theta=\frac{0-1}2=-\frac12\).`],
+r`Eje \(\operatorname{gen}\{(1,1,1)\}\), ángulo \(120°\)`],
+["u9",r`a) Clasificar \(x^2+2k\,xy+4y^2\) según \(k\in\mathbb R\). b) Hallar el máximo de \(5x^2+4xy+2y^2\) sobre \(x^2+y^2=4\) y dónde se alcanza.`,
+[r`<b>a)</b> Matriz \(${m("1 k;k 4")}\), determinante \(4-k^2\) y traza 5.`,
+r`Si \(|k|\lt2\), el determinante es positivo: definida positiva. Si \(|k|=2\), semidefinida positiva. Si \(|k|\gt2\), indefinida.`,
+r`<b>b)</b> Matriz \(${m("5 2;2 2")}\): traza 7, determinante 6, autovalores 6 y 1. \(S_6=\operatorname{gen}\{(2,1)\}\).`,
+r`Con radio 2, el máximo es \(6\cdot4=24\), en los vectores de \(S_6\) de norma 2.`],
+r`a) Definida positiva si \(|k|\lt2\), semidefinida positiva si \(|k|=2\), indefinida si \(|k|\gt2\). b) 24, en \(\pm\frac2{\sqrt5}(2,1)\)`],
+["u10",r`Sea \(A=${m("2 2;-1 1")}\). Hallar una descomposición en valores singulares, describir la imagen de la circunferencia unitaria y dar la matriz de rango 1 más cercana a \(A\).`,
+[r`<b>\(A^TA\).</b> \(${m("5 3;3 5")}\), autovalores 8 y 2: \(\sigma_1=2\sqrt2\), \(\sigma_2=\sqrt2\).`,
+r`<b>\(V\).</b> \(v_1=\frac1{\sqrt2}(1,1)\), \(v_2=\frac1{\sqrt2}(1,-1)\).`,
+r`<b>\(U\).</b> \(u_1=\frac1{\sigma_1}Av_1=(1,0)\) y \(u_2=\frac1{\sigma_2}Av_2=(0,-1)\). Ojo con ese signo.`,
+r`<b>Imagen.</b> Elipse con semiejes \(2\sqrt2\) sobre el eje \(x\) y \(\sqrt2\) sobre el eje \(y\).`,
+r`<b>Rango 1.</b> \(\sigma_1u_1v_1^T\).`],
+r`\(A=${m("1 0;0 -1")}${m("2\\sqrt2 0;0 \\sqrt2")}\,\frac1{\sqrt2}${m("1 1;1 -1")}\); elipse \(\frac{x^2}8+\frac{y^2}2=1\); \(${m("2 2;0 0")}\)`]
+]}
+];
+
+/* ---------- estado ---------- */
+const store={get(k,d){try{const v=localStorage.getItem("alg."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("alg."+k,JSON.stringify(v))}catch(e){}}};
+let cur=store.get("mod","mapa"), done=new Set(store.get("done",[])), known=store.get("known",{});
+const $=s=>document.querySelector(s);
+const modById=id=>M.find(m=>m.id===id);
+const short=m=>m.id==="mapa"?m.t:"U"+m.id.slice(1)+" · "+m.t;
+function tex(el){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})}
+
+/* ---------- vistas ---------- */
+function show(v){
+  document.querySelectorAll(".view").forEach(x=>x.hidden=x.id!=="v-"+v);
+  document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+  store.set("view",v);
+}
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{$("#q").value="";show(b.dataset.v)});
+
+/* ---------- estudiar ---------- */
+function renderRoute(){
+  let last="";
+  $("#route").innerHTML=M.map((m,i)=>{
+    const sep=m.part&&m.part!==last?`<li class="sep">${m.part}</li>`:"";last=m.part||last;
+    return sep+`<li class="${done.has(m.id)?"done":""} ${m.id===cur?"cur":""}" style="--c:${m.c}"><button data-m="${m.id}"><span class="stop">${done.has(m.id)?"":(i||"★")}</span><span><span class="st-name">${m.t}</span><span class="st-src">${m.src}</span></span></button></li>`}).join("");
+  document.querySelectorAll("#route button").forEach(b=>b.onclick=()=>{cur=b.dataset.m;store.set("mod",cur);renderModule();window.scrollTo({top:0})});
+}
+function highlight(root,q){
+  if(!q)return;const nq=q.toLowerCase();
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(".katex,h1,.eyebrow,button")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{const t=n.nodeValue,p=t.toLowerCase().indexOf(nq);if(p<0)return;
+    const mk=document.createElement("mark");const mid=n.splitText(p);mid.splitText(q.length);mk.textContent=mid.nodeValue;mid.replaceWith(mk)});
+}
+function renderModule(hl){
+  const m=modById(cur), i=M.indexOf(m);
+  $("#module").style.setProperty("--c",m.c);
+  $("#module").innerHTML=`<div class="mhead"><div class="eyebrow">${m.part?m.part+" · ":""}${m.src}</div><h1>${short(m)}</h1><p>${m.intro}</p></div>`+
+   m.s.map(([h,b])=>`<div class="sec"><h2>${h}</h2>${b}</div>`).join("")+
+   `<div class="mfoot"><button class="btn" id="prevm" ${i===0?"disabled":""}>← Anterior</button><button class="btn ${done.has(m.id)?"":"pri"}" id="donem">${done.has(m.id)?"Marcada como repasada ✓":"Marcar como repasada"}</button><button class="btn" id="nextm" ${i===M.length-1?"disabled":""}>Siguiente →</button></div>`;
+  tex($("#module"));drawSim();drawLab();highlight($("#module"),hl);
+  $("#prevm").onclick=()=>{cur=M[i-1].id;store.set("mod",cur);renderModule();scrollTo({top:0})};
+  $("#nextm").onclick=()=>{cur=M[i+1].id;store.set("mod",cur);renderModule();scrollTo({top:0})};
+  $("#donem").onclick=()=>{done.has(m.id)?done.delete(m.id):done.add(m.id);store.set("done",[...done]);renderModule()};
+  renderRoute();
+}
+
+/* ---------- formulario ---------- */
+function renderFormulario(){
+  const box=(f)=>{const m=modById(f[0]);return `<div class="sec" style="--c:${m.c}"><h2><i></i>${f[1]}</h2>${f[2]}<p class="counter"><a href="#" data-m="${m.id}">Ver U${m.id.slice(1)} →</a></p></div>`};
+  const parte=p=>F.filter(f=>modById(f[0]).part===p).map(box).join("");
+  $("#v-formulario").innerHTML=`<div class="mhead" style="--c:#0b6e8a"><div class="eyebrow">Hoja de fórmulas</div><h1>Formulario</h1><p>Lo esencial de cada unidad en una pantalla. Si no recordás de dónde sale una fórmula, entrá a su unidad.</p></div>
+  ${[...new Set(F.map(f=>modById(f[0]).part))].map(p=>`<p class="part">${p}</p><div class="fgrid">${parte(p)}</div>`).join("")}`;
+  tex($("#v-formulario"));
+  document.querySelectorAll("#v-formulario a[data-m]").forEach(a=>a.onclick=e=>{e.preventDefault();cur=a.dataset.m;store.set("mod",cur);show("estudiar");renderModule();scrollTo({top:0})});
+}
+
+/* ---------- tarjetas ---------- */
+let fcList=[],fcI=0,flipped=false;
+function modOptions(sel,all){sel.innerHTML=`<option value="">${all}</option>`+M.filter(m=>m.id!=="mapa").map(m=>`<option value="${m.id}">${short(m)}</option>`).join("")}
+function buildFc(){
+  const f=$("#fc-mod").value, p=$("#fc-pend").checked;
+  fcList=FC.map((c,i)=>({c,i})).filter(o=>(!f||o.c[0]===f)&&(!p||known[o.i]!==true));
+  fcI=0;flipped=false;drawFc();
+}
+function drawFc(){
+  const n=fcList.length, k=FC.filter((_,i)=>known[i]===true).length;
+  $("#fc-bar").style.width=(100*k/FC.length)+"%";
+  $("#fc-known").textContent=`${k} de ${FC.length} tarjetas marcadas como sabidas`;
+  if(!n){$("#card").innerHTML=`<div class="empty">No quedan tarjetas con este filtro. Destildá “solo las que marqué para repasar” o elegí otra unidad.</div>`;$("#fc-count").textContent="";return}
+  const o=fcList[fcI], m=modById(o.c[0]);
+  $("#card").style.setProperty("--c",m.c);
+  $("#fc-count").textContent=`${fcI+1} / ${n}`;
+  $("#card").innerHTML=`<div class="eyebrow">${short(m)}${known[o.i]===true?" · la sabés":known[o.i]===false?" · a repasar":""}</div><div class="q">${o.c[1]}</div>${flipped?`<div class="a">${o.c[2]}</div>`:""}<div class="hint">${flipped?"Marcá si la sabías":"Tocá la tarjeta o apretá espacio para ver la respuesta"}</div>`;
+  tex($("#card"));
+}
+function stepFc(d){if(!fcList.length)return;fcI=(fcI+d+fcList.length)%fcList.length;flipped=false;drawFc()}
+function markFc(v){if(!fcList.length)return;known[fcList[fcI].i]=v;store.set("known",known);if($("#fc-pend").checked&&v){fcList.splice(fcI,1);if(fcI>=fcList.length)fcI=0;flipped=false;drawFc()}else stepFc(1)}
+$("#card").onclick=()=>{flipped=!flipped;drawFc()};
+$("#fc-prev").onclick=()=>stepFc(-1);$("#fc-next").onclick=()=>stepFc(1);
+$("#fc-yes").onclick=()=>markFc(true);$("#fc-no").onclick=()=>markFc(false);
+$("#fc-shuf").onclick=()=>{for(let i=fcList.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fcList[i],fcList[j]]=[fcList[j],fcList[i]]}fcI=0;flipped=false;drawFc()};
+$("#fc-mod").onchange=buildFc;$("#fc-pend").onchange=buildFc;
+document.addEventListener("keydown",e=>{if($("#v-tarjetas").hidden||e.target.tagName==="INPUT"||e.target.tagName==="SELECT")return;
+  if(e.key===" "){e.preventDefault();flipped=!flipped;drawFc()}else if(e.key==="ArrowRight")stepFc(1);else if(e.key==="ArrowLeft")stepFc(-1)});
+
+/* ---------- quiz ---------- */
+let qz=[],qi=0,qok=0,answered=false;
+function buildQz(){
+  const f=$("#qz-mod").value;
+  qz=QZ.filter(q=>!f||q[0]===f).map(q=>q.slice());
+  for(let i=qz.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[qz[i],qz[j]]=[qz[j],qz[i]]}
+  qi=0;qok=0;answered=false;drawQz();
+}
+function drawQz(){
+  if(qi>=qz.length){
+    const pct=qz.length?Math.round(100*qok/qz.length):0;
+    $("#qz-count").textContent="";
+    $("#qz").innerHTML=`<div class="qbox"><div class="eyebrow">Resultado</div><div class="score">${qok} / ${qz.length}</div><p>${pct>=80?"Muy bien. Ahora hacé un simulacro con reloj.":pct>=50?"Vas bien. Releé las unidades donde fallaste y volvé a intentar.":"Conviene volver a los videos y a “Estudiar” antes de repetir."}</p><button class="btn pri" id="qz-again">Hacer otra vuelta</button></div>`;
+    $("#qz-again").onclick=buildQz;return}
+  const q=qz[qi], m=modById(q[0]);
+  $("#qz-count").textContent=`Pregunta ${qi+1} de ${qz.length} · ${qok} correctas`;
+  $("#qz").innerHTML=`<div class="qbox" style="border-top:6px solid ${m.c}"><div class="eyebrow">${short(m)}</div><h3>${q[1]}</h3><div class="opts">${q[2].map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("")}</div><div id="qz-exp"></div></div>`;
+  tex($("#qz"));answered=false;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(answered)return;answered=true;const k=+b.dataset.k;
+    document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.k===q[3])x.classList.add("right")});
+    if(k===q[3])qok++;else b.classList.add("wrong");
+    $("#qz-exp").innerHTML=`<div class="exp"><b>${k===q[3]?"Correcto.":"Incorrecto."}</b> ${q[4]||""}</div><div class="mfoot"><span></span><button class="btn pri" id="qz-n">${qi+1<qz.length?"Siguiente pregunta →":"Ver resultado"}</button></div>`;
+    tex($("#qz-exp"));
+    $("#qz-n").onclick=()=>{qi++;drawQz()};
+  });
+}
+$("#qz-mod").onchange=buildQz;$("#qz-restart").onclick=buildQz;
+
+/* ---------- figuras SVG ---------- */
+const svgEl=(w,h,inner,label)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${inner}</svg>`;
+function arrow(x1,y1,x2,y2,cls){
+  const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L<2)return"";
+  const h=Math.min(9,L*.5),p=s=>`${x2-h*Math.cos(a+s*.42)},${y2-h*Math.sin(a+s*.42)}`;
+  return `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><polygon class="${cls} head" points="${x2},${y2} ${p(1)} ${p(-1)}"/>`}
+function drawSim(){
+  const el=$("#fig-sim");if(!el)return;
+  /* corte: S1 horizontal, d inclinada. v = s1 + s2 */
+  const O=[90,130],s1=[150,0],s2=[60,-90],P=(a,b)=>[O[0]+a*s1[0]+b*s2[0],O[1]+a*s1[1]+b*s2[1]];
+  const v=P(1,1),p=P(1,0),q=P(1,-1),ln=(a,b,c)=>`<line class="${c}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
+  el.innerHTML=svgEl(400,250,ln([20,130],[380,130],"ax1")+ln(P(0,1.2),P(0,-1.2),"ax2")+ln(v,q,"dash")+
+    arrow(...O,...v,"vA")+arrow(...O,...p,"vB")+arrow(...O,...q,"vC")+
+    `<text x="${v[0]+8}" y="${v[1]+4}">v</text><text x="${p[0]+8}" y="${p[1]+19}">Π(v)</text><text x="${q[0]+8}" y="${q[1]+8}">Σ(v)</text><text class="mut" x="345" y="122">S₁</text><text class="mut" x="${P(0,1.2)[0]+8}" y="${P(0,1.2)[1]+12}">S₂</text>`,
+    "El vector v, su proyección sobre S1 y su simétrico, sobre una recta paralela a S2")+`<p class="counter">Visto de costado. De v bajás en la dirección de S₂: a mitad de camino está Π(v) y otro tanto más allá está Σ(v).</p>`;
+}
+let labA=store.get("lab",[2,2,-1,1]);
+const LABS=[["Del simulacro",[2,2,-1,1]],["Simétrica",[2,1,1,2]],["Rango 1",[1,2,.5,1]],["Rotación",[0,-1,1,0]],["No diagonalizable",[1,1,0,1]]];
+function drawLab(){
+  const el=$("#lab");if(!el)return;
+  if(!el.firstChild){
+    el.innerHTML=`<p>Cambiá los números. La línea punteada es la circunferencia unitaria y la curva llena es su imagen por \\(A\\).</p>
+    <div class="labgrid"><div><div class="labm">${[0,1,2,3].map(i=>`<label>${"abcd"[i]}<input type="number" step="0.5" min="-4" max="4" id="lab${i}"></label>`).join("")}</div>
+    <div class="chips">${LABS.map((x,i)=>`<button class="btn sm" data-lab="${i}">${x[0]}</button>`).join("")}</div><div id="labinfo" aria-live="polite"></div></div><div id="labfig"></div></div>`;
+    tex(el);
+    [0,1,2,3].forEach(i=>$("#lab"+i).oninput=e=>{const x=parseFloat(e.target.value);if(!isFinite(x))return;labA[i]=Math.max(-4,Math.min(4,x));store.set("lab",labA);drawLab()});
+    el.querySelectorAll("[data-lab]").forEach(b=>b.onclick=()=>{labA=LABS[+b.dataset.lab][1].slice();store.set("lab",labA);[0,1,2,3].forEach(i=>$("#lab"+i).value=labA[i]);drawLab()});
+    [0,1,2,3].forEach(i=>$("#lab"+i).value=labA[i]);
+  }
+  const [a,b,c,d]=labA,ap=(x,y)=>[a*x+b*y,c*x+d*y],p=a*a+c*c,q=a*b+c*d,s=b*b+d*d;
+  const th=.5*Math.atan2(2*q,p-s),v1=[Math.cos(th),Math.sin(th)],v2=[-v1[1],v1[0]],A1=ap(...v1),A2=ap(...v2),s1=Math.hypot(...A1),s2=Math.hypot(...A2);
+  const R=Math.max(1.4,s1*1.15),k=140/R,X=x=>150+k*x,Y=y=>150-k*y,path=f=>{let o="";for(let i=0;i<=120;i++){const t=i*Math.PI/60,[x,y]=f(Math.cos(t),Math.sin(t));o+=(i?"L":"M")+X(x).toFixed(1)+" "+Y(y).toFixed(1)}return o};
+  const T=a+d,D=a*d-b*c,disc=T*T-4*D,f=x=>(Math.abs(x)<5e-4?0:x).toFixed(2).replace(".",",");
+  let lines="",eig;
+  if(disc<-1e-9)eig="no tiene reales";
+  else{const rt=Math.sqrt(Math.max(0,disc)),ls=rt<1e-6?[T/2]:[(T+rt)/2,(T-rt)/2];eig=ls.map(f).join(" y ");
+    if(!(rt<1e-6&&Math.abs(b)<1e-9&&Math.abs(c)<1e-9))ls.forEach(l=>{let e=Math.abs(b)>1e-9?[b,l-a]:Math.abs(c)>1e-9?[l-d,c]:(Math.abs(l-a)<1e-9?[1,0]:[0,1]);if(Math.hypot(...e)<1e-9)e=[1,0];const n=Math.hypot(...e)/R;lines+=`<line class="eig" x1="${X(-e[0]/n)}" y1="${Y(-e[1]/n)}" x2="${X(e[0]/n)}" y2="${Y(e[1]/n)}"/>`})}
+  $("#labfig").innerHTML=svgEl(300,300,`<line class="axis" x1="0" y1="150" x2="300" y2="150"/><line class="axis" x1="150" y1="0" x2="150" y2="300"/>${lines}<path class="unit" d="${path((x,y)=>[x,y])}"/><path class="ell" d="${path(ap)}"/>${arrow(150,150,X(A1[0]),Y(A1[1]),"vA")}${arrow(150,150,X(A2[0]),Y(A2[1]),"vC")}`,"Imagen de la circunferencia unitaria");
+  $("#labinfo").innerHTML=`<p><i class="sw sA"></i> σ₁ = <b>${f(s1)}</b> (semieje mayor)<br><i class="sw sC"></i> σ₂ = <b>${f(s2)}</b> (semieje menor)<br><i class="sw sE"></i> Autovalores: <b>${eig}</b></p><p class="counter">|det A| = σ₁·σ₂ = ${f(Math.abs(D))}</p>`;
+}
+
+/* ---------- práctica: ejercicios al azar con corrección ---------- */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[rnd(0,a.length-1)], nz=(a,b)=>{let x;do x=rnd(a,b);while(!x);return x};
+const dot=(u,v)=>u.reduce((s,x,i)=>s+x*v[i],0), gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const fr=(p,q)=>{if(q<0){p=-p;q=-q}const g=gcd(p,q)||1;p/=g;q/=g;return q===1?""+p:(p<0?"-":"")+`\\frac{${Math.abs(p)}}{${q}}`};
+const rt=(k,n)=>{let o=1;for(let i=2;i*i<=n;i++)while(n%(i*i)===0){n/=i*i;o*=i}k*=o;return n===1?""+k:(k===1?"":k)+`\\sqrt{${n}}`};
+const pt=v=>"("+v.join(",\\,")+")", sg=(c,x)=>c===0?"":(c<0?"-":"+")+(Math.abs(c)===1?"":Math.abs(c))+x, lin=(cs,xs)=>cs.map((c,i)=>sg(c,xs[i])).join("").replace(/^\+/,"")||"0";
+const M2=(a,b,c,d)=>`\\begin{pmatrix}${a}&${b}\\\\${c}&${d}\\end{pmatrix}`;
+/* acepta 3, -2, 0,5, 3/4, √5, 2√5, 2raiz5, √5/2 */
+function num(t){
+  t=t.trim().toLowerCase().replace(/\s|\*/g,"").replace(/−/g,"-").replace(/,/g,".").replace(/sqrt|ra[ií]z/g,"√").replace(/[()]/g,"");
+  const x=/^([+-]?)(\d*\.?\d*)(?:√(\d+\.?\d*))?(?:\/(\d+\.?\d*))?$/.exec(t);
+  if(!x||(x[2]===""&&!x[3])||x[2]===".")return NaN;
+  return (x[1]==="-"?-1:1)*(x[2]===""?1:+x[2])*(x[3]?Math.sqrt(+x[3]):1)/(x[4]?+x[4]:1);
+}
+const G=[
+{id:"coord",u:"u1",t:"Coordenadas en una base",f(){let a,b,c,d;do{a=nz(-3,3);b=rnd(-3,3);c=rnd(-3,3);d=nz(-3,3)}while(a*d-b*c===0);
+  const x=rnd(-4,4),y=nz(-4,4),v=[a*x+c*y,b*x+d*y];
+  return{q:`Hallá las coordenadas de \\(v=${pt(v)}\\) en la base \\(B=\\{${pt([a,b])},\\,${pt([c,d])}\\}\\).`,c:[["1.ª coordenada",x],["2.ª coordenada",y]],s:`Planteá \\(${lin([a,c],["x","y"])}=${v[0]}\\) y \\(${lin([b,d],["x","y"])}=${v[1]}\\). Da \\([v]^B=${pt([x,y])}\\).`}}},
+{id:"sim",u:"u4",t:"Simetría respecto de un plano",f(){const n=[nz(-2,2),rnd(-2,2),nz(-2,2)];let d;do d=[rnd(-1,2),rnd(-1,2),rnd(-1,2)];while(![1,-1,2,-2].includes(dot(n,d)));
+  const v=[rnd(-3,3),rnd(-3,3),nz(-3,3)],nd=dot(n,d),nv=dot(n,v),w=v.map((x,i)=>x-2*nv/nd*d[i]);
+  return{q:`\\(\\Sigma\\) es la simetría respecto del plano \\(${lin(n,["x","y","z"])}=0\\) en la dirección de \\(${pt(d)}\\). Calculá \\(\\Sigma${pt(v)}\\).`,c:w.map((x,i)=>[["x","y","z"][i],x]),s:`\\(n\\cdot v=${nv}\\), \\(n\\cdot d=${nd}\\). \\(\\Sigma(v)=v-2\\cdot${fr(nv,nd).replace(/^-.*/,"($&)")}\\,d=${pt(w)}\\).`}}},
+{id:"dist",u:"u5",t:"Proyección ortogonal y distancia a un plano",f(){const n=pick([[1,2,2],[2,-1,2],[2,2,1],[1,1,1],[1,-1,1],[1,0,1],[1,2,-1]]),k=nz(-2,2),s=rnd(-2,2),t=rnd(-2,2),p=[n[1]*s,-n[0]*s+n[2]*t,-n[1]*t],v=p.map((x,i)=>x+k*n[i]),N=dot(n,n);
+  return{q:`Con el producto canónico, \\(S=\\{${lin(n,["x","y","z"])}=0\\}\\) y \\(v=${pt(v)}\\). Hallá \\(P_S(v)\\) y \\(\\operatorname{d}(v,S)\\).`,c:[["x",p[0]],["y",p[1]],["z",p[2]],["distancia",Math.abs(k)*Math.sqrt(N)]],s:`Proyectá sobre la normal: \\(\\frac{v\\cdot n}{n\\cdot n}n=\\frac{${k*N}}{${N}}n=${pt(n.map(x=>x*k))}\\). Restando, \\(P_S(v)=${pt(p)}\\). La distancia es la norma de lo que restaste: \\(${rt(Math.abs(k),N)}\\).`}}},
+{id:"cm",u:"u6",t:"Recta de cuadrados mínimos",f(){const xs=pick([[0,1,2],[-1,0,1],[-1,0,1,2],[0,1,2,3],[-2,-1,1,2]]),m0=nz(-2,2),b0=rnd(-2,3),ys=xs.map(x=>m0*x+b0+rnd(-1,1)),n=xs.length,sx=dot(xs,xs.map(()=>1)),sxx=dot(xs,xs),sy=dot(ys,ys.map(()=>1)),sxy=dot(xs,ys),D=n*sxx-sx*sx,mm=n*sxy-sx*sy,bb=sxx*sy-sx*sxy;
+  return{q:`Ajustá \\(y=mx+b\\) por cuadrados mínimos a ${xs.map((x,i)=>`\\(${pt([x,ys[i]])}\\)`).join(", ")}.`,c:[["m",mm/D],["b",bb/D]],s:`Sumas: \\(n=${n}\\), \\(\\sum x=${sx}\\), \\(\\sum x^2=${sxx}\\), \\(\\sum y=${sy}\\), \\(\\sum xy=${sxy}\\). Normales: \\(${lin([n,sx],["b","m"])}=${sy}\\) y \\(${lin([sx,sxx],["b","m"])}=${sxy}\\). Da \\(m=${fr(mm,D)}\\), \\(b=${fr(bb,D)}\\).`}}},
+{id:"auto",u:"u7",t:"Autovalores de una matriz 2×2",f(){const [p,q,r_,s]=pick([[1,1,1,2],[1,1,0,1],[2,1,1,1],[1,0,1,1],[1,-1,1,0],[3,1,2,1]]);let l1,l2;do{l1=rnd(-4,4);l2=rnd(-4,4)}while(l1>=l2);
+  const a=l1*p*s-l2*q*r_,b=(l2-l1)*p*q,c=(l1-l2)*r_*s,d=l2*p*s-l1*q*r_,T=l1+l2,D=l1*l2;
+  return{q:`Hallá los autovalores de \\(A=${M2(a,b,c,d)}\\) y \\(\\det(A^2+A)\\).`,c:[["autovalor menor",l1],["autovalor mayor",l2],["det(A²+A)",(l1*l1+l1)*(l2*l2+l2)]],s:`Traza \\(${T}\\), determinante \\(${D}\\). \\(p(\\lambda)=\\lambda^2${sg(-T,"\\lambda")}${D?(D<0?D:"+"+D):""}\\), con raíces \\(${l1}\\) y \\(${l2}\\). Autovectores: \\(${pt([p,r_])}\\) para \\(${l1}\\) y \\(${pt([q,s])}\\) para \\(${l2}\\). El determinante es \\((${l1*l1+l1})(${l2*l2+l2})\\).`}}},
+{id:"fc",u:"u9",t:"Extremos de una forma cuadrática",f(){const [x,y]=pick([[1,1],[2,1],[1,2]]),N=x*x+y*y,l1=rnd(-3,3),h=rnd(1,2),l2=l1+h*N; /* A = l1 I + h·uuᵀ con u=(x,y): autovalores l1 y l1+hN */
+  const a=l1+h*x*x,b=h*x*y,d=l1+h*y*y,R=pick([1,2,3]);
+  return{q:`Hallá el máximo y el mínimo de \\(Q=${lin([a,2*b,d],["x^2","xy","y^2"])}\\) sobre \\(x^2+y^2=${R*R}\\).`,c:[["máximo",l2*R*R],["mínimo",l1*R*R]],s:`Matriz \\(${M2(a,b,b,d)}\\), con autovalores \\(${l2}\\) (autovector \\(${pt([x,y])}\\)) y \\(${l1}\\) (autovector \\(${pt([-y,x])}\\)). Multiplicá por \\(R^2=${R*R}\\).`}}},
+{id:"sv",u:"u10",t:"Valores singulares",f(){let a,b;do{a=rnd(1,4);b=rnd(1,4)}while(a===b);const s=pick([1,-1]),t=rnd(0,2);
+  const A=t===0?[a,a,-b*s,b*s]:t===1?[a,-b*s,a,b*s]:[0,a*s,b,0],hi=Math.max(a,b),lo=Math.min(a,b),w=t===2?1:2;
+  const p=A[0]**2+A[2]**2,q=A[0]*A[1]+A[2]*A[3],r2=A[1]**2+A[3]**2;
+  return{q:`Hallá los valores singulares de \\(A=${M2(...A)}\\). Podés escribir raíces como 2√5.`,c:[["σ₁ (mayor)",hi*Math.sqrt(w)],["σ₂ (menor)",lo*Math.sqrt(w)]],s:`\\(A^TA=${M2(p,q,q,r2)}\\), con autovalores \\(${w*hi*hi}\\) y \\(${w*lo*lo}\\). Las raíces son \\(${rt(hi,w)}\\) y \\(${rt(lo,w)}\\).`}}}
+];
+let gi=null,gdone=false,racha=store.get("racha",{});
+function newG(){const id=$("#pr-tipo").value,g=id?G.find(x=>x.id===id):pick(G);gi={g,...g.f()};gdone=false;drawG()}
+function drawG(){
+  const {g,q,c}=gi,mod=modById(g.u);
+  $("#pr").innerHTML=`<form class="qbox" id="pr-f" style="border-top:6px solid ${mod.c}"><div class="eyebrow">${short(mod)} · racha: ${racha[g.id]||0}</div><h2 class="qh">${g.t}</h2><p>${q}</p>
+  <div class="campos">${c.map(([l],i)=>`<label>${l}<input id="pr${i}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`).join("")}</div>
+  <div id="pr-out" aria-live="polite"></div><div class="mfoot"><button type="button" class="btn" id="pr-ver">Ver solución</button><button class="btn pri" id="pr-ok">Corregir</button></div></form>`;
+  tex($("#pr"));
+  $("#pr-f").onsubmit=e=>{e.preventDefault();if(gdone){newG();return}
+    const r_=c.map(([l,x],i)=>{const el=$("#pr"+i),v=num(el.value),ok=Math.abs(v-x)<=0.006+1e-9;el.className=ok?"right":"wrong";return[ok,isNaN(v)&&el.value.trim()]});
+    if(r_.every(x=>x[0]))endG(true);
+    else{racha[g.id]=0;store.set("racha",racha);$("#pr-out").innerHTML=`<div class="exp">${r_.some(x=>x[1])?"Hay un valor que no pude leer. Escribilo como 3, −0,5, 3/4 o 2√5.":"Todavía no: revisá los campos en rojo y volvé a corregir."}</div>`}};
+  $("#pr-ver").onclick=()=>endG(false);
+}
+function endG(ok){
+  if(gdone)return;gdone=true;const id=gi.g.id;racha[id]=ok?(racha[id]||0)+1:0;store.set("racha",racha);
+  $("#pr-out").innerHTML=`<div class="exp"><b>${ok?(racha[id]>=3?`Bien. Van ${racha[id]} seguidos: ya podés pasar a otro tema.`:"Bien."):"Solución."}</b> ${gi.s}</div>`;tex($("#pr-out"));
+  $("#pr-ver").hidden=true;$("#pr-ok").textContent="Otro ejercicio →";$("#pr-ok").focus();
+}
+
+/* ---------- simulacros ---------- */
+const DUR=180*60;let notas=store.get("notas",{}),reloj=store.get("reloj",{}),abiertos={};
+function renderSim(){
+  const id=$("#sm-sel").value,x=S.find(s=>s.id===id);store.set("sim",id);
+  $("#sm").innerHTML=x.e.map(([u,q,pasos,res],i)=>{const k=id+i,mod=modById(u),n=abiertos[k]||0,fin=n>pasos.length;
+    return `<div class="sec sim" style="--c:${mod.c}"><div class="eyebrow">Ejercicio ${i+1} · <a href="#" data-ir="${u}">${short(mod)}</a></div><p class="enun">${q}</p>
+    ${n?`<ol class="pasos">${pasos.slice(0,n).map(p=>`<li>${p}</li>`).join("")}</ol>`:""}${fin?`<div class="key"><b>Resultado:</b> ${res}</div>`:""}
+    <div class="simb">${fin?["Bien","A medias","Mal"].map((t,j)=>`<button class="btn sm ${notas[k]===j?["ok","warn","bad"][j]:""}" aria-pressed="${notas[k]===j}" data-nota="${i},${j}">${t}</button>`).join("")
+      :`<button class="btn sm" data-paso="${i}">${n?"Siguiente paso":"Ver el primer paso"}</button><button class="btn sm" data-todo="${i}">Ver todo</button>`}</div></div>`}).join("");
+  tex($("#sm"));
+  const ns=x.e.map((_,i)=>notas[id+i]).filter(v=>v!==undefined);
+  $("#sm-res").innerHTML=ns.length?`<b>${ns.filter(v=>v===0).length} bien</b>, ${ns.filter(v=>v===1).length} a medias, ${ns.filter(v=>v===2).length} mal, ${x.e.length-ns.length} sin corregir.`:"Todavía no corregiste ningún ejercicio.";
+  $("#sm").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+    if(d.paso!==undefined){const k=id+d.paso;abiertos[k]=(abiertos[k]||0)+1;if(abiertos[k]===x.e[+d.paso][2].length)abiertos[k]++}
+    else if(d.todo!==undefined)abiertos[id+d.todo]=99;
+    else if(d.nota){const[i,j]=d.nota.split(",");notas[id+i]=+j;store.set("notas",notas)}
+    renderSim()};
+  tick();
+}
+function tick(){
+  const t0=reloj[$("#sm-sel").value],b=$("#sm-go");
+  if(!t0){$("#sm-t").textContent="3:00:00";b.textContent="Arrancar el reloj";return}
+  const q=Math.max(0,DUR-Math.floor((Date.now()-t0)/1000)),z=n=>String(n).padStart(2,"0");
+  $("#sm-t").textContent=q?`${Math.floor(q/3600)}:${z(Math.floor(q/60)%60)}:${z(q%60)}`:"Tiempo cumplido";b.textContent="Reiniciar el reloj";
+}
+$("#sm-sel").innerHTML=S.map(s=>`<option value="${s.id}">${s.t}</option>`).join("");
+$("#sm-sel").value=S.some(s=>s.id===store.get("sim",""))?store.get("sim",""):S[0].id;
+$("#sm-sel").onchange=renderSim;
+$("#sm-go").onclick=()=>{const id=$("#sm-sel").value;reloj[id]?delete reloj[id]:reloj[id]=Date.now();store.set("reloj",reloj);tick()};
+$("#sm-clear").onclick=()=>{const id=$("#sm-sel").value;S.find(s=>s.id===id).e.forEach((_,i)=>{delete notas[id+i];delete abiertos[id+i]});delete reloj[id];store.set("notas",notas);store.set("reloj",reloj);renderSim()};
+setInterval(()=>{if(!$("#v-simulacros").hidden)tick()},1000);
+
+$("#pr-tipo").innerHTML=`<option value="">Mezclar todos</option>`+G.map(g=>`<option value="${g.id}">${g.t}</option>`).join("");
+$("#pr-tipo").onchange=newG;$("#pr-otro").onclick=newG;
+
+/* enlaces internos a una unidad */
+document.addEventListener("click",e=>{const a=e.target.closest("[data-ir]");if(!a)return;e.preventDefault();cur=a.dataset.ir;store.set("mod",cur);show("estudiar");renderModule();scrollTo({top:0})});
+
+/* ---------- búsqueda ---------- */
+const strip=h=>h.replace(/<[^>]+>/g," ").replace(/\s+/g," ");
+const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+$("#q").addEventListener("input",e=>{
+  const q=e.target.value.trim();
+  if(q.length<2){show(store.get("view","estudiar"));return}
+  document.querySelectorAll(".view").forEach(x=>x.hidden=x.id!=="v-buscar");
+  const nq=norm(q),hits=[];
+  const snip=(t,p)=>{let s=Math.max(0,p-60),e=Math.min(t.length,s+170);const o=t.lastIndexOf("\\(",s),c=t.lastIndexOf("\\)",s);if(o>c)s=o;const o2=t.lastIndexOf("\\(",e),c2=t.lastIndexOf("\\)",e);if(o2>c2){const ce=t.indexOf("\\)",e);e=ce<0?e:ce+2}return(s?"…":"")+t.slice(s,e)+(e<t.length?"…":"")};
+  M.forEach(m=>m.s.forEach(([h,b])=>{const t=strip(b),nt=norm(t),p=nt.indexOf(nq);if(p>=0||norm(h).includes(nq))hits.push({m,h,snip:snip(t,Math.max(p,0))})}));
+  FC.forEach(c=>{if(norm(c[1]+" "+c[2]).includes(nq))hits.push({m:modById(c[0]),h:"Tarjeta: "+c[1],snip:c[2]})});
+  $("#results").innerHTML=`<p class="counter">${hits.length} resultado${hits.length===1?"":"s"} para “${q.replace(/</g,"&lt;")}”</p>`+(hits.length?hits.map((x,i)=>`<div class="hit" data-i="${i}" tabindex="0"><small>${short(x.m)}</small><div><b>${x.h}</b></div><div>${x.snip}</div></div>`).join(""):`<div class="empty">Nada con ese término. Probá con otra palabra.</div>`);
+  tex($("#results"));
+  document.querySelectorAll(".hit").forEach(el=>el.onclick=()=>{const x=hits[+el.dataset.i];cur=x.m.id;store.set("mod",cur);$("#q").value="";show("estudiar");renderModule(q);scrollTo({top:0})});
+});
+
+/* ---------- init ---------- */
+modOptions($("#fc-mod"),"Todas las unidades");modOptions($("#qz-mod"),"Todas las unidades");
+if(!modById(cur))cur="mapa";
+renderModule();renderFormulario();buildFc();buildQz();show(store.get("view","estudiar"));
+renderSim();newG();
+</script>
+
+</body>
+</html>
